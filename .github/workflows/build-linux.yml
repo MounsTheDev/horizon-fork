@@ -74,8 +74,22 @@ jobs:
           tar -C dist -czf dist/FlowMC-linux-x86_64.tar.gz FlowMC-linux-x86_64
           ls -la dist
 
+      - name: Compiler horizon-prepare
+        run: |
+          profile=${{ inputs.profile || 'fast' }}
+          if [ "$profile" = "release" ]; then
+            cargo build --release --locked -p horizon-prepare
+            cp target/release/horizon-prepare dist/horizon-prepare
+          else
+            cargo build --profile fast --locked -p horizon-prepare
+            cp target/fast/horizon-prepare dist/horizon-prepare
+          fi
+          chmod +x dist/horizon-prepare
+
       - name: Publier l'archive
         uses: actions/upload-artifact@v4
         with:
           name: flowmc-linux-${{ inputs.profile || 'fast' }}-${{ github.sha }}
-          path: dist/FlowMC-linux-x86_64.tar.gz
+          path: |
+            dist/FlowMC-linux-x86_64.tar.gz
+            dist/horizon-prepare
