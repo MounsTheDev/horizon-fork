@@ -1,0 +1,89 @@
+name: build-windows
+
+# Builds Horizon's Windows client on a GitHub runner instead of the player's
+# machine, and hands back the exe to drop beside `resources/`.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/build-windows.yml'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Cargo profile (fast = quick, release = LTO, slowest to build)'
+        type: choice
+        options: [fast, release]
+        default: fast
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      CARGO_TERM_COLOR: always
+      # horizon-mod-host/build.rs asks git for the commit; the runner has it,
+      # but pinning the value keeps the crate hash stable across pushes and
+      # lets the dependency cache hit.
+      HORIZON_GAME_BUILD_ID: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cargo cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          # One cache per profile: `fast` and `release` do not share artifacts.
+          key: ${{ inputs.profile || 'fast' }}
+          # The target directory is the bulk of the win; keep it across runs.
+          cache-targets: true
+
+      - name: Build the client
+        shell: pwsh
+        run: |
+          $profile = "${{ inputs.profile || 'fast' }}"
+          cargo build --profile $profile -p horizon-game --bin horizon-client
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Collect the release files
+        shell: pwsh
+        run: |
+          $profile = "${{ inputs.profile || 'fast' }}"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item "target/$profile/horizon-client.exe" dist/Horizon.exe
+          # The account server's public settings, so sign-in works out of the
+          # box. The anon key is public by design; the service_role key must
+          # never be set as a secret here or written into the file.
+          if ($env:SUPABASE_URL -and $env:SUPABASE_ANON_KEY) {
+            @(
+              '# Horizon account server: public project URL and public anon key.'
+              ('url = "{0}"' -f $env:SUPABASE_URL.TrimEnd('/'))
+              ('anon_key = "{0}"' -f $env:SUPABASE_ANON_KEY)
+            ) -join "`n" | Set-Content -Encoding utf8 dist/supabase.toml
+          } else {
+            Write-Warning 'SUPABASE_URL / SUPABASE_ANON_KEY secrets are unset: shipping no supabase.toml.'
+          }
+          Get-ChildItem dist | Format-Table Name, Length
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+
+      - name: Upload Horizon.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: horizon-windows-${{ inputs.profile || 'fast' }}-${{ github.sha }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

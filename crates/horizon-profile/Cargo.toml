@@ -1,0 +1,18 @@
+[package]
+name = "horizon-profile"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The player's own identity: a local profile.json with a name, a random UUID v4 and an Ed25519 key pair, made on first launch. No Microsoft, Xbox Live or Mojang account is involved anywhere."
+
+[dependencies]
+# The key pair that proves who an "ami" is without any central server.
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+# A CSPRNG: the UUID v4, the key pair, any secret.
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0"
+
+[lints]
+workspace = true

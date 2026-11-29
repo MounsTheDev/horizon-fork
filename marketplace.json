@@ -1,0 +1,35 @@
+{
+  "blocked": [
+    "zoom"
+  ],
+  "installed": [
+    {
+      "file": "shaderpacks/complementary-reimagined-ComplementaryReimagined_r5.10.zip",
+      "id": "HVnmMxH1",
+      "kind": "shader",
+      "title": "Complementary Shaders - Reimagined",
+      "version": "r5.10"
+    },
+    {
+      "file": "resourcepacks/low-on-fire-LowOnFire v26.2§8.zip",
+      "id": "RRxvWKNC",
+      "kind": "pack",
+      "title": "Low On Fire",
+      "version": "26.3"
+    },
+    {
+      "file": "custom_skins/Yianoos.png",
+      "id": "43bd1485cc164088b42f6b3967e776e7",
+      "kind": "skin",
+      "title": "Yianoos",
+      "version": "Yianoos"
+    },
+    {
+      "file": "resourcepacks/better-leaves-Better-Leaves-9.6.zip",
+      "id": "uvpymuxq",
+      "kind": "pack",
+      "title": "Motschen's Better Leaves",
+      "version": "9.6"
+    }
+  ]
+}

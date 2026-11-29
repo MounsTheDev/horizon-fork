@@ -1,0 +1,3 @@
+birth=
+model=classic
+skin=3
