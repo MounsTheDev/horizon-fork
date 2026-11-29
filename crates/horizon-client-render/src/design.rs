@@ -42,21 +42,21 @@ pub mod space {
     pub const RAIL: f32 = 112.0;
 }
 
-pub const PAGE: u32 = 0x0d0e13;
-pub const PLATE_SOFT: u32 = 0x181a22;
-pub const PLATE: u32 = 0x20222c;
-pub const SURFACE: u32 = 0x16181f;
-pub const SURFACE_HI: u32 = 0x1d2029;
-pub const RULE: u32 = 0x24262f;
-pub const EDGE: u32 = 0x2c2f3c;
-pub const INK: u32 = 0xecedf3;
-pub const INK_SOFT: u32 = 0xc5c7d1;
-pub const MUTED: u32 = 0x8b8f9c;
-pub const ACCENT: u32 = 0x9a86ff;
+pub const PAGE: u32 = 0x08060f;
+pub const PLATE_SOFT: u32 = 0x141029;
+pub const PLATE: u32 = 0x1b1536;
+pub const SURFACE: u32 = 0x120e27;
+pub const SURFACE_HI: u32 = 0x191233;
+pub const RULE: u32 = 0x2a2148;
+pub const EDGE: u32 = 0x3d3069;
+pub const INK: u32 = 0xf0ecfa;
+pub const INK_SOFT: u32 = 0xb4a9cf;
+pub const MUTED: u32 = 0x7d7199;
+pub const ACCENT: u32 = 0xb39dff;
 /// The deeper violet a main action's face is drawn in, with its hovered version and edge.
-pub const PRIMARY: u32 = 0x6d5cd8;
-pub const PRIMARY_HI: u32 = 0x7d6ce6;
-pub const PRIMARY_EDGE: u32 = 0x8c7df2;
+pub const PRIMARY: u32 = 0x7c5cff;
+pub const PRIMARY_HI: u32 = 0x9a7dff;
+pub const PRIMARY_EDGE: u32 = 0xa68bff;
 pub const DANGER: u32 = 0xf07a68;
 pub const SUCCESS: u32 = 0x45c27a;
 
