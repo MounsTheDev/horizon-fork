@@ -2,25 +2,27 @@
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#a68bff"/>
-      <stop offset=".55" stop-color="#7c5cff"/>
+      <stop offset=".52" stop-color="#7c5cff"/>
       <stop offset="1" stop-color="#4c1d95"/>
     </linearGradient>
     <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#e0d4ff"/>
+      <stop offset="1" stop-color="#e6dcff"/>
     </linearGradient>
   </defs>
+
   <!-- bloc d'améthyste -->
   <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5"/>
-  <!-- pixel de reflet -->
-  <rect x="10" y="10" width="10" height="6" rx="2" fill="#ffffff" fill-opacity=".28"/>
-  <!-- F en pixels -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.4"/>
+
+  <!-- F : hampe + deux barres -->
   <g fill="url(#fg)">
-    <rect x="20" y="18" width="26" height="7" rx="1.5"/>
-    <rect x="20" y="29" width="18" height="7" rx="1.5"/>
-    <rect x="20" y="40" width="9" height="7" rx="1.5"/>
+    <rect x="19" y="16" width="9" height="32" rx="2"/>
+    <rect x="19" y="16" width="27" height="9" rx="2"/>
+    <rect x="19" y="30" width="19" height="8" rx="2"/>
   </g>
+
   <!-- onde de flux -->
-  <path d="M34 46c4-5 8-5 12 0s8 5 12 0" fill="none" stroke="#e0d4ff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+  <path d="M34 47c3.6-4.4 7.2-4.4 10.8 0s7.2 4.4 10.8 0"
+        fill="none" stroke="#f0e9ff" stroke-opacity=".8" stroke-width="3.4" stroke-linecap="round"/>
 </svg>
