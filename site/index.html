@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowMC — Minecraft: Java Edition, réécrit en Rust</title>
+<meta name="description" content="FlowMC ouvre vos mondes Minecraft Java Edition 26.3, génère le même terrain et joue selon les mêmes règles, sans Java. Le jeu complet en un téléchargement, et un système d'amis repensé : invitez, discutez, jouez.">
+<meta property="og:title" content="FlowMC — Minecraft réécrit en Rust">
+<meta property="og:description" content="Le même jeu, sans Java. Vos mondes s'ouvrent tels quels.">
+<meta property="og:image" content="assets/img/ui-montage.png">
+<link rel="icon" href="assets/img/flowmc.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/flowmc.svg" alt="">
+      <span>FLOWMC</span>
+    </a>
+    <button class="nav__burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav class="nav__links">
+      <a href="index.html" aria-current="page">Accueil</a>
+      <a href="index.html#amis">Amis</a>
+      <a href="index.html#captures">Captures</a>
+      <a href="index.html#performances">Performances</a>
+      <a href="docs.html">Documentation</a>
+      <a href="faq.html">FAQ</a>
+      <a class="btn btn--sm nav__cta" href="telecharger.html">Télécharger</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HÉROS ============ -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <div class="hero__tag">
+        <b>v0.2.97</b>
+        <span>Java Edition 26.3 · nouveau système d'amis</span>
+      </div>
+      <h1>Minecraft,<br>réécrit <em>en Rust</em>.</h1>
+      <p class="lead">
+        Le jeu complet, un seul fichier à télécharger : blocs, textures, sons, terrain et règles
+        de la 26.3. Sans Java, sans installation supplémentaire. Démarrage trois fois plus rapide,
+        plus d'images par seconde, moitié moins de mémoire.
+      </p>
+      <div class="hero__actions">
+        <a class="btn" href="telecharger.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          Télécharger le jeu
+        </a>
+        <a class="btn btn--ghost" href="docs.html">Lire la documentation</a>
+      </div>
+      <div class="hero__meta">
+        <span><i></i>Windows · macOS · Linux</span>
+        <span><i></i>Rien à installer</span>
+        <span><i></i>Aucune télémétrie</span>
+      </div>
+    </div>
+
+    <div class="hero__stage">
+      <figure class="shot shot--main">
+        <img src="assets/img/ui-jouer.png" alt="Le menu Jouer de FlowMC : barre latérale Mondes, Amis et Serveurs, une sauvegarde Nouveau monde en 26.3 et le bouton Jouer.">
+      </figure>
+      <figure class="shot shot--float">
+        <img src="assets/img/ui-titre.png" alt="L'écran-titre de FlowMC : logo Minecraft Rust Edition, boutons Jouer, Marketplace, Amis, Options et Quitter.">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHIFFRES ============ -->
+<section class="section--tight">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat">
+        <span class="stat__k"><span data-count="3" data-dec="1">3,0</span> s</span>
+        <div class="stat__v">jusqu'à l'écran-titre<br><span class="muted">Java : 7,7 s · Java + mods : 11,1 s</span></div>
+      </div>
+      <div class="stat">
+        <span class="stat__k"><span data-count="3495">3 495</span> <small>FPS</small></span>
+        <div class="stat__v"><span class="sell">forêt en RD 8</span>, moyenne<br><span class="muted">Java + Sodium : 2 425</span></div>
+      </div>
+      <div class="stat">
+        <span class="stat__k"><span data-count="1.08" data-dec="2">1,08</span> <small>Go</small></span>
+        <div class="stat__v"><span class="sell">mémoire résidente</span> stable<br><span class="muted">Java : 1,91 Go</span></div>
+      </div>
+      <div class="stat">
+        <span class="stat__k">0</span>
+        <div class="stat__v"><span class="sell">octet de télémétrie</span> envoyé<br><span class="muted">rapports, crashs et benchs restent locaux</span></div>
+      </div>
+    </div>
+    <p class="center" style="margin:16px 0 0;font-size:.76rem;color:var(--dim);font-family:var(--mono)">
+      Ryzen 7 9800X3D · RTX 5080 · Windows 11 · v0.2.97 vs vanilla 26.3, 1280×720, 3 répétitions
+    </p>
+  </div>
+</section>
+
+<!-- ============ AMIS ============ -->
+<section class="section" id="amis">
+  <div class="wrap">
+    <div class="grid grid--2" style="align-items:center;gap:clamp(26px,4vw,56px)">
+      <div class="reveal">
+        <span class="eyebrow">Système d'amis, repensé</span>
+        <h2>Parler à ses amis.<br>Jouer avec eux.<br><span style="color:var(--grass-lite)">Sans rien configurer.</span></h2>
+        <p class="lead">Fini les adresses IP, les ports à ouvrir et les comptes tiers. L'écran Jouer a un onglet
+        <strong style="color:var(--text)">Amis</strong> : vous invitez, vous discutez, vous rejoignez. Le monde du
+        joueur qui accueille, et rien d'autre.</p>
+        <ul class="ticks">
+          <li><b style="color:var(--text)">Un code, pas une IP.</b> Vous partagez votre monde en un clic et un code d'invitation s'affiche.</li>
+          <li><b style="color:var(--text)">Le chat de groupe.</b> Voir qui est là, écrire à ses amis, s'appeler dans le jeu.</li>
+          <li><b style="color:var(--text)">Chiffré de bout en bout.</b> Le code décrit l'hôte et porte la clé du tunnel.</li>
+          <li><b style="color:var(--text)">Aucun serveur au milieu.</b> La connexion va d'un jeu à l'autre.</li>
+        </ul>
+        <div class="hero__actions" style="margin:26px 0 0">
+          <a class="btn" href="telecharger.html">Essayer entre amis</a>
+          <a class="btn btn--ghost" href="docs.html#amis">Comment ça marche</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <figure class="shot" style="border-radius:14px">
+          <img src="assets/img/ui-montage.png" alt="Les quatre écrans de FlowMC : l'écran-titre, les mondes, l'onglet Amis avec une demande en attente, et les paramètres.">
+        </figure>
+        <div class="grid grid--2" style="margin-top:14px">
+          <figure class="shot"><img src="assets/img/ui-parametres.png" alt="L'écran Paramètres : onglets Général, Graphismes, Audio, Contrôles, Interface, Avancé et Shaders." style="aspect-ratio:4/3;object-fit:cover"></figure>
+          <figure class="shot"><img src="assets/img/ui-titre.png" alt="L'écran-titre, avec les boutons Jouer, Amis et Options." style="aspect-ratio:4/3;object-fit:cover"></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FONCTIONNALITÉS ============ -->
+<section class="section" id="fonctionnalites">
+  <div class="wrap">
+    <div class="center reveal" style="margin-bottom:46px">
+      <span class="eyebrow">Ce que vous obtenez</span>
+      <h2>Le jeu complet,<br>en un seul téléchargement.</h2>
+      <p class="lead">Survie, créatif et hardcore, dans toutes les dimensions. Mêmes blocs, mêmes mobs,
+      mêmes villageois, même redstone. Les sons, les textures et la police sont dans le paquet :
+      rien à installer à côté, aucun fichier de jeu à préparer.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/></svg></div>
+        <h3>Vanilla, à l'identique</h3>
+        <p>Terrain, structures, mobs, villageois et redstone selon les règles de la 26.3. Les harnais de parité vérifient la génération bloc par bloc.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 5h4M19 3v4"/><path d="M16 14h5M18.5 11.5v5"/></svg></div>
+        <h3>Amis &amp; multijoueur</h3>
+        <p>Un onglet Amis, des codes d'invitation, le LAN et les serveurs vanilla ou FlowMC. Vous pouvez aussi héberger un serveur dédié.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="18" cy="12" r="2"/><circle cx="19" cy="17" r="2"/></svg></div>
+        <h3>Mods &amp; shaders</h3>
+        <p>Le système de mods de FlowMC (zoom, minimap…), les packs de shaders WGSL, et un navigateur qui fouille Modrinth avec un verdict avant install.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 4 3-4 6 6"/><circle cx="12" cy="5" r="2"/></svg></div>
+        <h3>Au-delà de vanilla</h3>
+        <p>Terrain jusqu'à 1 024 chunks, HDR, support manette, préréglages graphiques et lumières dynamiques — tout optionnel, rien imposé.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M13 16.5h7"/></svg></div>
+        <h3>Vos sauvegardes</h3>
+        <p>Les mondes, instances, packs de ressources et options de Java Edition sont lus sur place. Rien à convertir, rien à réimporter à la main.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Zéro Java</h3>
+        <p>Un binaire natif, wgpu (Vulkan, Metal ou OpenGL selon la machine), des threads Rust. Rien à installer à côté, aucun JRE à faire chauffer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPTURES ============ -->
+<section class="section" id="captures">
+  <div class="wrap">
+    <div class="docs-head reveal" style="margin-bottom:28px">
+      <div>
+        <span class="eyebrow">Captures</span>
+        <h2 style="margin-bottom:.25em">Le jeu en images.</h2>
+        <p class="lead" style="margin-bottom:0">Coucher de soleil sur la mer, survie en forêt, Nether, et les menus.
+        Cliquez pour agrandir.</p>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="telecharger.html">Essayer</a>
+    </div>
+
+    <div class="gallery reveal">
+      <figure class="g-a">
+        <img src="assets/img/ui-montage.png" alt="Les quatre écrans de FlowMC : titre, mondes, amis et paramètres.">
+        <figcaption>Les quatre écrans · titre, mondes, amis, paramètres</figcaption>
+      </figure>
+      <figure class="g-b">
+        <img src="assets/img/ui-titre.png" alt="L'écran-titre de FlowMC avec les boutons Jouer, Amis et Options.">
+        <figcaption>Écran-titre · Rust Edition</figcaption>
+      </figure>
+      <figure class="g-c">
+        <img src="assets/img/ui-jouer.png" alt="Le menu Jouer : onglets Mondes, Amis, Serveurs et liste des sauvegardes.">
+        <figcaption>Menu Jouer · Mondes, Amis, Serveurs</figcaption>
+      </figure>
+      <figure class="g-d">
+        <img src="assets/img/ui-parametres.png" alt="L'écran Paramètres, onglets Général, Graphismes, Audio, Contrôles, Interface, Avancé et Shaders.">
+        <figcaption>Paramètres · 19 réglages</figcaption>
+      </figure>
+    </div>
+  </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Capture agrandie">
+  <button class="lightbox__close" aria-label="Fermer">✕</button>
+  <img alt="">
+</div>
+
+<!-- ============ PERFORMANCES ============ -->
+<section class="section" id="performances">
+  <div class="wrap">
+    <div class="center reveal" style="margin-bottom:38px">
+      <span class="eyebrow">Performances mesurées</span>
+      <h2>Plus vite, plus haut, moins de RAM.</h2>
+      <p class="lead">Même machine, même monde, même caméra, même code de statistiques. FlowMC contre vanilla 26.3
+      et vanilla avec Sodium, Lithium, FerriteCore et ImmediatelyFast.</p>
+    </div>
+
+    <div class="perf reveal">
+      <div class="perf__scroll">
+        <table class="perf__table">
+          <thead>
+            <tr>
+              <th>Scène</th>
+              <th>FlowMC · moyenne</th>
+              <th>FlowMC · 1 % low</th>
+              <th>Vanilla</th>
+              <th>Vanilla + mods</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Forêt · RD 8</td>
+              <td class="win">3 495 FPS<span class="bar"><i data-value="100"></i></span></td>
+              <td>1 295 FPS</td>
+              <td class="muted">2 457 FPS</td>
+              <td class="muted">2 425 FPS</td>
+            </tr>
+            <tr>
+              <td>Forêt · RD 16</td>
+              <td class="win">2 424 FPS<span class="bar"><i data-value="69"></i></span></td>
+              <td>709 FPS</td>
+              <td class="muted">1 912 FPS</td>
+              <td class="muted">1 746 FPS</td>
+            </tr>
+            <tr>
+              <td>Forêt · RD 32</td>
+              <td class="win">1 389 FPS<span class="bar"><i data-value="40"></i></span></td>
+              <td>504 FPS</td>
+              <td class="muted">1 203 FPS</td>
+              <td class="muted">929 FPS</td>
+            </tr>
+            <tr>
+              <td>Démarrage → écran-titre</td>
+              <td class="win">3,0 s<span class="bar"><i data-value="100"></i></span></td>
+              <td>—</td>
+              <td class="muted">7,7 s</td>
+              <td class="muted">11,1 s</td>
+            </tr>
+            <tr>
+              <td>Démarrage → en jeu (RD 32)</td>
+              <td class="win">10,5 s<span class="bar"><i data-value="30"></i></span></td>
+              <td>—</td>
+              <td class="muted">35,4 s</td>
+              <td class="muted">39,2 s</td>
+            </tr>
+            <tr>
+              <td>Mémoire résidente (RD 16)</td>
+              <td class="win">1 236 Mo<span class="bar"><i data-value="46"></i></span></td>
+              <td>—</td>
+              <td class="muted">2 300 Mo</td>
+              <td class="muted">2 327 Mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid grid--3" style="margin-top:22px">
+      <article class="card reveal">
+        <h3 style="font-size:1.02rem">3,5× plus vite au lancement</h3>
+        <p>Du clic à l'écran-titre en 3 s, contre 7,7 s pour vanilla et 11 s pour vanilla moddé.</p>
+      </article>
+      <article class="card reveal">
+        <h3 style="font-size:1.02rem">+38 % d'images par seconde</h3>
+        <p>1 389 FPS en RD 32 contre 1 203, avec des 1 % low deux fois meilleurs : moins de micro-freezes.</p>
+      </article>
+      <article class="card reveal">
+        <h3 style="font-size:1.02rem">−46 % de mémoire</h3>
+        <p>1,24 Go contre 2,30 Go : plus de place pour les chunks, les shaders et le reste de la machine.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXTRAS ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="center reveal" style="margin-bottom:40px">
+      <span class="eyebrow">Aussi dedans, désactivé par défaut</span>
+      <h2>Les petits plus, jamais imposés.</h2>
+      <p class="lead">Une installation neuve se comporte exactement comme vanilla 26.3.
+      Chaque extra se coupe et rend le comportement d'origine, complètement.</p>
+    </div>
+    <div class="grid grid--4">
+      <article class="card reveal"><h3>Zoom &amp; minimap</h3><p>Mods maison, écrits en Rust, signés par le registre FlowMC.</p></article>
+      <article class="card reveal"><h3>Overlays FPS, clics, touches</h3><p>Compteurs discrets pour mesurer sans logiciel tiers.</p></article>
+      <article class="card reveal"><h3>Reconnexion auto</h3><p>Retour au serveur avec attente progressive après une coupure.</p></article>
+      <article class="card reveal"><h3>Fullbright &amp; lumières dynamiques</h3><p>Une torche qui éclaire vraiment, tenue en main.</p></article>
+      <article class="card reveal"><h3>Tri d'inventaire</h3><p>Contrôles façon Mouse Tweaks et boutons de tri.</p></article>
+      <article class="card reveal"><h3>Splitscreen</h3><p>Deux joueurs, un clavier, deux manettes.</p></article>
+      <article class="card reveal"><h3>Replay Studio</h3><p>Rejouez et filmez vos parties depuis la même installation.</p></article>
+      <article class="card reveal"><h3>Agent IA &amp; flowmc-ctl</h3><p>Socket de contrôle et outils MCP pour piloter le jeu.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOCS + FAQ TEASER ============ -->
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="grid grid--2">
+      <article class="card reveal" style="padding:34px">
+        <span class="eyebrow">Documentation</span>
+        <h2 style="font-size:clamp(1.5rem,2.4vw,2rem)">Tout est écrit.</h2>
+        <p>Installation, système d'amis, manettes, options graphiques, hébergement de serveur, architecture interne,
+        API de mods, packs de shaders, anticheat, benchmarks : la documentation couvre chaque surface du projet.</p>
+        <div class="hero__actions" style="margin-bottom:0">
+          <a class="btn btn--ghost" href="docs.html">Parcourir les pages</a>
+        </div>
+      </article>
+      <article class="card reveal" style="padding:34px">
+        <span class="eyebrow">FAQ</span>
+        <h2 style="font-size:clamp(1.5rem,2.4vw,2rem)">« Il me faut Minecraft ? »</h2>
+        <p>Non : le téléchargement contient tout, y compris les fichiers du jeu. Les autres questions —
+        licences, plateformes, mods Java, amis, serveurs, télémétrie — ont leur réponse.</p>
+        <div class="hero__actions" style="margin-bottom:0">
+          <a class="btn btn--ghost" href="faq.html">Lire la FAQ</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPEL ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="cta__blocks" aria-hidden="true"></span>
+      <span class="eyebrow" style="margin-bottom:14px">Prêt à jouer</span>
+      <h2>Vos mondes vous attendent.</h2>
+      <p class="lead">Téléchargez, lancez, créez un monde et envoyez un code d'invitation.
+      Windows, macOS et Linux.</p>
+      <a class="btn" href="telecharger.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Télécharger FlowMC
+      </a>
+      <p style="margin:18px 0 0;font-size:.78rem;color:var(--dim)">Le jeu complet, prêt à démarrer. Aucun prérequis.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/flowmc.svg" alt="">
+          <span>FLOWMC</span>
+        </a>
+        <p>Minecraft: Java Edition 26.3 réécrit de zéro en Rust. Sans Java, plus vite.</p>
+      </div>
+      <div>
+        <h4>Jouer</h4>
+        <ul>
+          <li><a href="telecharger.html">Télécharger</a></li>
+          <li><a href="docs.html#demarrage">Premiers pas</a></li>
+          <li><a href="docs.html#amis">Amis &amp; invitations</a></li>
+          <li><a href="docs.html#serveur">Héberger un serveur</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Apprendre</h4>
+        <ul>
+          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="index.html#performances">Benchmarks</a></li>
+          <li><a href="docs.html#sous-le-capot">Architecture</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Communauté</h4>
+        <ul>
+          <li><a href="https://github.com/MounsTheDev/horizon-fork" rel="noopener">Dépôt GitHub</a></li>
+          <li><a href="https://github.com/sponsors/ludovic111" rel="noopener">Soutenir le projet</a></li>
+          <li><a href="https://github.com/MounsTheDev/horizon-fork/issues" rel="noopener">Issues &amp; support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>PRODUIT NON OFFICIEL DE MINECRAFT. NON APPROUVÉ PAR MOJANG NI ASSOCIÉ À EUX. Minecraft est une marque
+      de Mojang Synergies AB ; son code et ses ressources appartiennent à Mojang et Microsoft, sous la licence
+      Minecraft EULA. FlowMC est publié sous GNU LGPL v3 ou ultérieure.</p>
+      <p style="font-family:var(--mono);font-size:.72rem">© FlowMC Team</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

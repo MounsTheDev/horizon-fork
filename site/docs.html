@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation — FlowMC</title>
+<meta name="description" content="Documentation FlowMC : installation, premiers pas, manettes, options graphiques, mods et shaders, hébergement de serveur, architecture, benchmarks et API.">
+<link rel="icon" href="assets/img/flowmc.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html"><img src="assets/img/flowmc.svg" alt=""><span>FLOWMC</span></a>
+    <button class="nav__burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav class="nav__links">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#amis">Amis</a>
+      <a href="index.html#captures">Captures</a>
+      <a href="index.html#performances">Performances</a>
+      <a href="docs.html" aria-current="page">Documentation</a>
+      <a href="faq.html">FAQ</a>
+      <a class="btn btn--sm nav__cta" href="telecharger.html">Télécharger</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="section" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="docs-head">
+      <div>
+        <span class="eyebrow">Documentation</span>
+        <h1 style="font-size:clamp(2.1rem,4.2vw,3.2rem);margin-bottom:.2em">Chaque recoin, écrit.</h1>
+        <p class="lead" style="margin-bottom:0">Des premiers pas au code des passes de rendu : 60 pages de référence,
+        tenues à jour avec le dépôt.</p>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="doc-search" type="search" placeholder="Rechercher (raccourci : /)" aria-label="Rechercher dans la documentation">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap docs-layout">
+
+    <aside class="docs-side">
+      <h4>Sections</h4>
+      <nav>
+        <a href="#demarrage" class="active">Démarrage</a>
+        <a href="#amis">Amis</a>
+        <a href="#mods">Mods &amp; packs</a>
+        <a href="#serveur">Serveur</a>
+        <a href="#sous-le-capot">Sous le capot</a>
+        <a href="#contribuer">Contribuer</a>
+        <a href="#reference">Référence</a>
+      </nav>
+      <h4>Raccourcis</h4>
+      <nav>
+        <a href="telecharger.html">Télécharger</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/README.md" rel="noopener">Index complet ↗</a>
+      </nav>
+    </aside>
+
+    <div>
+      <div class="docs-grid" id="docs">
+
+        <h2 id="demarrage">Démarrage</h2>
+
+        <a class="doc-card card reveal" data-keywords="installation installer demarrer premier lancement telechargement dossier saves" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/native-client.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Premiers pas</h3>
+          <p>Décompresser, lancer, retrouver ses mondes : options de démarrage et dossiers utilisés.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="controleurs manette dualsense steam deck xbox playstation input" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/controllers.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Manettes &amp; Steam Deck</h3>
+          <p>PlayStation, Xbox, Switch Pro, DualSense et commandes du Steam Deck, mouvement analogique.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="graphique options video render distance hdr benchmark qualite" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/graphics.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Options graphiques</h3>
+          <p>L'écran Video Settings, ses pages, sa recherche, et ce que le banc graphique a mesuré.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="extras zoom minimap fps overlay reconnexion tri inventaire splitscreen replay" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/extras.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Extras du client</h3>
+          <p>Zoom, minimap, overlays, reconnexion auto, tri d'inventaire : où ils vivent, tout désactivé par défaut.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="pvp hud crosshair hitbox fair play" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/pvp.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>PvP &amp; HUD</h3>
+          <p>Réticule personnalisé, contour de bloc, couleurs de hit, widgets : les limites du fair-play.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="accessibilite narrateur texte parole ctrl b voix tts" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/narrator.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Narrateur (texte → voix)</h3>
+          <p>Le narrateur de vanilla avec Ctrl+B : voix par plateforme, ce que chaque écran lit.</p>
+        </a>
+
+        <h2 id="amis">Amis</h2>
+
+        <a class="doc-card card reveal" data-keywords="amis invitation code inviter rejoindre tunnel chiffrement lan" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/play-with-friends.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Jouer entre amis</h3>
+          <p>Partager un monde, obtenir un code, le coller : le tunnel chiffré, les routes réseau et le relais de secours.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="amis online presence chat message discuter groupe" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/play-with-friends.md#how-it-works" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Présence &amp; messages</h3>
+          <p>Qui est en ligne, qui accueille un monde, et comment se parler avant de lancer la partie.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="lan monde local open to lan port 25580 routeur upnp pcp nat-pmp stun" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/play-with-friends.md" rel="noopener">
+          <span class="tag">Interne</span>
+          <h3>Routes &amp; périphériques</h3>
+          <p>Port direct, demande au routeur, découverte d'adresse publique : ce que fait l'hôte tout seul.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="multijoueur serveur adresse rejoindre velocity proxy" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/velocity-forwarding.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Serveurs &amp; proxy</h3>
+          <p>Rejoindre un serveur vanilla ou FlowMC, et le transfert d'informations derrière Velocity.</p>
+        </a>
+
+        <h2 id="mods">Mods &amp; packs</h2>
+
+        <a class="doc-card card reveal" data-keywords="mods contenu natif rust hmod installer catalogue" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/modding/src/introduction.md" rel="noopener">
+          <span class="tag">Livre</span>
+          <h3>Le livre du modding</h3>
+          <p>Mods de contenu (données) et mods natifs (Rust) : les faire, les installer, les publier.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="navigateur mods modrinth curseforge instance install verifier" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/mod-browser.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Le navigateur de mods</h3>
+          <p>Recherche Modrinth et registre FlowMC, verdict Works / Partly / Doesn't run avant l'installation.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="shaders wgsl hshader packs shaderpacks rendu" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/shaders.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Packs de shaders</h3>
+          <p>Les packs WGSL de FlowMC, comment en fabriquer un et le vérifier avec <code>flowmc-shader</code>.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="resource packs ressources textures modeles son 26.3" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/resource-packs.md" rel="noopener">
+          <span class="tag">Référence</span>
+          <h3>Packs de ressources</h3>
+          <p>Tout ce qu'un pack 26.3 peut changer, ce que FlowMC honore, et la preuve pour chaque ligne.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="modpacks atm10 import portage java couverture" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/modpacks.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Modpacks</h3>
+          <p>Porter des packs entiers depuis Java, l'inventaire des mods, ce qui passe et ce qui reste dehors.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="datapack data pack 26.2 upgrade fonctions loot tables worldgen" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/datapack-upgrade.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Datapacks</h3>
+          <p>Ce qu'un datapack exécute aujourd'hui, et comment mettre à niveau un pack 26.2.</p>
+        </a>
+
+        <h2 id="serveur">Serveur</h2>
+
+        <a class="doc-card card reveal" data-keywords="serveur hosting heberger docker systemd backup server.toml install" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/hosting.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Héberger un serveur</h3>
+          <p>Installation de <code>flowmc-server</code>, préparation, premier lancement, sauvegardes et services.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="anticheat combat ground timer prediction kick violation setback" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/anticheat.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>L'anticheat</h3>
+          <p>Checks actifs et passifs, niveaux de violation, alerts, kicks et journal ; écrire un check.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="chat filtre injures mute ban moderation sign anvil book" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/chat-filter.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Le filtre de chat</h3>
+          <p>Refus des insultes haineuses dans le chat, les panneaux, les livres : listes, mutes, bans temporaires.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="owners server.properties compatibilite cles migration" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/owners.md" rel="noopener">
+          <span class="tag">Référence</span>
+          <h3>Pour les propriétaires</h3>
+          <p>Chaque clé de <code>server.properties</code> en face de son champ <code>server.toml</code>.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="performance pumpkin bots joueurs tick cpu memoire" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/performance/server-vs-pumpkin.md" rel="noopener">
+          <span class="tag">Mesures</span>
+          <h3>Serveur contre Pumpkin</h3>
+          <p>Les deux serveurs Rust sous les mêmes bots à 0, 20, 60 et 100 joueurs : tick, CPU, mémoire.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="smp smp officiel economie marche claims homes warps" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/smp.md" rel="noopener">
+          <span class="tag">Guide</span>
+          <h3>Le SMP officiel</h3>
+          <p>Le mod natif du serveur officiel : économie, marché, homes, warps et claims de terrain.</p>
+        </a>
+
+        <h2 id="sous-le-capot">Sous le capot</h2>
+
+        <a class="doc-card card reveal" data-keywords="architecture crate workspace game organisation code" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/architecture.md" rel="noopener">
+          <span class="tag">Architecture</span>
+          <h3>Architecture</h3>
+          <p>Où vit chaque partie du code, comment <code>Game</code> est organisé, quel harnais vérifie quoi.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="benchmark fps 1% low demarrage memoire methode" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/benchmark.md" rel="noopener">
+          <span class="tag">Mesures</span>
+          <h3>Le protocole de benchmark</h3>
+          <p>Ce qui est mesuré, comment la comparaison reste juste, ce qui échappe au contrôle, et les résultats.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="memoire heap allocation census rss profiler" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/memory.md" rel="noopener">
+          <span class="tag">Interne</span>
+          <h3>La mémoire</h3>
+          <p>Ce qui tient la mémoire du jeu, le recensement de tas et son coût mesuré.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="hdr passes rendu upscaling anti-aliasing frame generation" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/hdr-passes.md" rel="noopener">
+          <span class="tag">Interne</span>
+          <h3>HDR &amp; passes de rendu</h3>
+          <p>Ce qu'une passe garde pour que le HDR fonctionne, et comment le vérifier.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="parite vanilla terrain generation verification harness" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/paper-parity.md" rel="noopener">
+          <span class="tag">Interne</span>
+          <h3>La parité avec vanilla</h3>
+          <p>Les harnais qui comparent génération, physique et règles, monde après monde.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="telemetrie vie privee donnees crash rapport local" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/telemetry.md" rel="noopener">
+          <span class="tag">Interne</span>
+          <h3>FlowMC n'envoie rien</h3>
+          <p>Aucune télémétrie : rapports de crash, benchmarks et bugs restent des fichiers locaux.</p>
+        </a>
+
+        <h2 id="contribuer">Contribuer</h2>
+
+        <a class="doc-card card reveal" data-keywords="build source cargo rust compiler depuis un checkout" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/native-client.md#run-from-a-checkout" rel="noopener">
+          <span class="tag">Développeur</span>
+          <h3>Compiler depuis les sources</h3>
+          <p>Votre copie du jeu, la préparation des ressources, puis <code>cargo run</code>.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="comment flowmc est construit agents pull request verification" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/how-horizon-is-built.md" rel="noopener">
+          <span class="tag">Développeur</span>
+          <h3>Comment FlowMC est construit</h3>
+          <p>Qui écrit le code, comment chaque changement est vérifié, ce qui est sûr d'exécuter.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="release flow nightly release train versioning" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/release-flow.md" rel="noopener">
+          <span class="tag">Développeur</span>
+          <h3>Le flux de publication</h3>
+          <p>Checks de pull request, fusions et Nightly automatiques qui arrivent chez les joueurs.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="securite ci releases agents untrusted input" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/security.md" rel="noopener">
+          <span class="tag">Développeur</span>
+          <h3>Sécurité</h3>
+          <p>Comment le code, la CI et les publications automatiques résistent aux entrées non fiables.</p>
+        </a>
+
+        <h2 id="reference">Référence</h2>
+
+        <a class="doc-card card reveal" data-keywords="flowmc-ctl commandes mcp socket agents piloter" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/flowmc-ctl-commands.md" rel="noopener">
+          <span class="tag">Référence</span>
+          <h3>Commandes flowmc-ctl</h3>
+          <p>Chaque commande, ses arguments, et les outils MCP correspondants pour piloter le jeu.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="api stabilite versioning surface mods shaders serveur jeu" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/api/README.md" rel="noopener">
+          <span class="tag">Référence</span>
+          <h3>Les API de FlowMC</h3>
+          <p>Chaque surface ouverte aux autres programmes, avec guide, référence générée et changelog.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="mod api hooks vocab neoforge fabric conventions" href="https://github.com/MounsTheDev/horizon-fork/blob/main/docs/modding/src/how-to/native-mods.md" rel="noopener">
+          <span class="tag">Référence</span>
+          <h3>Écrire un mod natif</h3>
+          <p>Le jeu compile les mods natifs ; les conventions des hooks face à NeoForge et Fabric.</p>
+        </a>
+
+        <a class="doc-card card reveal" data-keywords="feuille de route roadmap prochain travail board hub" href="https://github.com/MounsTheDev/horizon-fork/blob/main/ROADMAP.md" rel="noopener">
+          <span class="tag">Projet</span>
+          <h3>Feuille de route</h3>
+          <p>Ce qui est en cours, ce qui vient ensuite, et le tableau de travail public.</p>
+        </a>
+
+        <p class="docs-empty" id="docs-empty" hidden>Aucune page ne correspond à cette recherche. Essayez « serveur », « mods » ou « benchmark ».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="cta__blocks" aria-hidden="true"></span>
+      <h2 style="font-size:clamp(1.5rem,2.8vw,2.2rem)">Il manque quelque chose ?</h2>
+      <p class="lead">Les pages vivent dans le dépôt : une erreur se corrige par une pull request, et la FAQ
+      couvre les questions les plus posées.</p>
+      <div class="hero__actions" style="justify-content:center;margin-bottom:0">
+        <a class="btn btn--ghost" href="faq.html">Voir la FAQ</a>
+        <a class="btn btn--ghost" href="https://github.com/MounsTheDev/horizon-fork/issues" rel="noopener">Ouvrir une issue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="brand" href="index.html"><img src="assets/img/flowmc.svg" alt=""><span>FLOWMC</span></a>
+        <p>Minecraft: Java Edition 26.3 réécrit de zéro en Rust. Sans Java, plus vite.</p>
+      </div>
+      <div>
+        <h4>Jouer</h4>
+        <ul>
+          <li><a href="telecharger.html">Télécharger</a></li>
+          <li><a href="docs.html#demarrage">Installation</a></li>
+          <li><a href="docs.html#amis">Amis &amp; invitations</a></li>
+          <li><a href="docs.html#serveur">Héberger un serveur</a></li>
+          <li><a href="docs.html#mods">Mods &amp; shaders</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Apprendre</h4>
+        <ul>
+          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="index.html#performances">Benchmarks</a></li>
+          <li><a href="docs.html#sous-le-capot">Architecture</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Communauté</h4>
+        <ul>
+          <li><a href="https://github.com/MounsTheDev/horizon-fork" rel="noopener">Dépôt GitHub</a></li>
+          <li><a href="https://github.com/sponsors/ludovic111" rel="noopener">Soutenir le projet</a></li>
+          <li><a href="https://github.com/MounsTheDev/horizon-fork/issues" rel="noopener">Issues &amp; support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>PRODUIT NON OFFICIEL DE MINECRAFT. NON APPROUVÉ PAR MOJANG NI ASSOCIÉ À EUX. Minecraft est une marque
+      de Mojang Synergies AB ; son code et ses ressources appartiennent à Mojang et Microsoft, sous la licence
+      Minecraft EULA. FlowMC est publié sous GNU LGPL v3 ou ultérieure.</p>
+      <p style="font-family:var(--mono);font-size:.72rem">© FlowMC Team</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

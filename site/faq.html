@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — FlowMC</title>
+<meta name="description" content="Questions fréquentes sur FlowMC : installation, système d'amis et codes d'invitation, plateformes, mods Java, sauvegardes, multijoueur, télémétrie, serveur dédié et mises à jour.">
+<link rel="icon" href="assets/img/flowmc.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Faut-il installer Minecraft ou Java pour jouer à FlowMC ?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Non. Le téléchargement contient le jeu complet : moteur, blocs, textures, sons et police. Aucun Java, aucun lanceur officiel, aucun fichier à préparer."}},
+    {"@type": "Question", "name": "FlowMC envoie-t-il des données ?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Non. Aucune télémétrie : les rapports de crash, de benchmark et de bug restent des fichiers locaux."}},
+    {"@type": "Question", "name": "Mes mondes Java s'ouvrent-ils dans FlowMC ?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Oui, tels quels : mondes, instances, options.txt, packs de ressources et datapacks sont lus sur place."}}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html"><img src="assets/img/flowmc.svg" alt=""><span>FLOWMC</span></a>
+    <button class="nav__burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav class="nav__links">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#amis">Amis</a>
+      <a href="index.html#captures">Captures</a>
+      <a href="index.html#performances">Performances</a>
+      <a href="docs.html">Documentation</a>
+      <a href="faq.html" aria-current="page">FAQ</a>
+      <a class="btn btn--sm nav__cta" href="telecharger.html">Télécharger</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="section" style="padding-bottom:24px">
+  <div class="wrap center">
+    <span class="eyebrow">FAQ</span>
+    <h1 style="font-size:clamp(2.1rem,4.4vw,3.3rem)">Les questions qu'on nous pose.</h1>
+    <p class="lead">Installation, amis, plateformes, mods, sauvegardes, serveurs, vie privée.
+    Si la réponse manque, les <a href="https://github.com/MounsTheDev/horizon-fork/issues" rel="noopener" style="color:var(--grass-lite);text-decoration:underline">issues du dépôt</a> sont ouvertes.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap" style="max-width:900px">
+
+    <h2 style="font-size:1.05rem;font-family:var(--pixel);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:16px">Le jeu</h2>
+    <div class="faq reveal">
+      <details open>
+        <summary>Faut-il installer Minecraft ou Java pour jouer ?</summary>
+        <div class="faq__a">
+          <p>Non, ni l'un ni l'autre. Le téléchargement contient <strong>le jeu complet</strong> : le moteur, les blocs,
+          les textures, les sons et la police de la 26.3. Vous décompressez, vous lancez, vous jouez.</p>
+          <p>Aucun JRE n'est installé, aucun lanceur officiel n'est requis, aucun fichier de jeu n'est à préparer.
+          Vos anciens mondes se contentent d'être copiés dans le dossier <code>saves/</code>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Sur quelles plateformes FlowMC tourne-t-il ?</summary>
+        <div class="faq__a">
+          <p>Windows 10 et 11 (x64 et ARM64), macOS 12 ou plus récent (Intel et Apple Silicon), et Linux x86-64.
+          Rien sur Android ni iOS : c'est un client de bureau, comme Java Edition.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Mes mondes, options et packs Java s'ouvrent-ils tels quels ?</summary>
+        <div class="faq__a">
+          <p>Oui. FlowMC lit vos sauvegardes, vos instances, votre <code>options.txt</code>, vos packs de ressources et vos
+          datapacks là où ils sont. Aucune conversion manuelle : un monde créé dans vanilla s'ouvre, et
+          inversement.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Quelle différence avec vanilla, à part le langage ?</summary>
+        <div class="faq__a">
+          <p>Les règles et le terrain sont les mêmes, mais le moteur, non : un binaire natif Rust, du rendu wgpu
+          (Vulkan, Metal ou OpenGL), des threads qui ne passent pas par une machine virtuelle. Sur une machine de test
+          identique, cela donne un démarrage trois fois plus rapide, environ 38 % d'images par seconde en plus et
+          presque moitié moins de mémoire.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Y a-t-il des fonctions que vanilla n'a pas ?</summary>
+        <div class="faq__a">
+          <p>Oui, toutes optionnelles et désactivées par défaut : terrain jusqu'à 1 024 chunks, HDR, préréglages
+          graphiques, lumières dynamiques, support manette poussé, splitscreen, overlays FPS/clics/touches, zoom,
+          minimap, reconnexion automatique, tri d'inventaire et Replay Studio.</p>
+          <p>Une installation neuve se comporte exactement comme vanilla 26.3, et couper un extra rend le
+          comportement d'origine complètement.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 style="font-family:var(--pixel);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:40px 0 16px">Mods &amp; packs</h2>
+    <div class="faq reveal">
+      <details>
+        <summary>Mes mods Java (Fabric, NeoForge, Forge) fonctionnent-ils ?</summary>
+        <div class="faq__a">
+          <p>Pas directement : FlowMC n'exécute pas de code Java. Ce qu'un mod transporte comme
+          <em>données</em> — blocs, objets, recettes, tables de butin, tags, worldgen, textures, noms — est porté par
+          <code>flowmc-port-pack</code> dans <code>flowmc-mods/&lt;id&gt;/</code>.</p>
+          <p>Le navigateur de mods lit le jar <strong>avant</strong> l'installation et annonce le verdict :
+          <strong>Works</strong>, <strong>Partly</strong> ou <strong>Doesn't run</strong>, avec les fonctions laissées de côté.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Et les shaders, les modpacks, les datapacks ?</summary>
+        <div class="faq__a">
+          <p>Les packs de shaders au format WGSL de FlowMC fonctionnent, et sont vérifiés contre l'index du registre
+          avant installation. Les packs de ressources 26.3 fonctionnent ; les plus anciens se chargent avec
+          l'avertissement de compatibilité de vanilla.</p>
+          <p>Les modpacks s'importent et deviennent une instance à part : FlowMC fait tourner les mods qu'il sait
+          porter. Les datapacks exécutent fonctions, prédicats et modificateurs d'objets, pas encore toutes les recettes
+          ou le worldgen — l'installateur dit ce qui tourne.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Puis-je écrire mon propre mod ?</summary>
+        <div class="faq__a">
+          <p>Oui, de deux façons : les mods de <em>contenu</em> (un dossier de données qui ajoute blocs, objets,
+          recettes et worldgen) et les mods <em>natifs</em> en Rust, que le jeu compile. Les deux s'installent en
+          <code>.hmod</code>. Le <a href="docs.html#mods" style="color:var(--grass-lite);text-decoration:underline">livre du modding</a>
+          couvre les deux chemins.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 style="font-family:var(--pixel);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:40px 0 16px">Multijoueur</h2>
+    <div class="faq reveal">
+      <details open>
+        <summary>Comment je joue avec mes amis ?</summary>
+        <div class="faq__a">
+          <p>Le système d'amis a été refait de zéro. L'écran Jouer a un onglet <strong>Amis</strong> : vous y voyez
+          qui est là, vous discutez, et vous partagez votre monde en un clic.</p>
+          <p>Le partage affiche un <strong>code d'invitation</strong>. Votre ami ouvre « Rejoindre un ami », colle le
+          code, et il est dans le monde. Pas d'adresse IP, pas de port à ouvrir à la main, pas de compte à créer.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Faut-il ouvrir un port, ou passer par un serveur ?</summary>
+        <div class="faq__a">
+          <p>Non, et non. L'hôte demande lui-même l'ouverture du port à la box (PCP, NAT-PMP, puis UPnP) pour une
+          heure, renouvelée pendant le partage et refermée à l'arrêt. Il découvre aussi son adresse publique et les
+          adresses LAN, IPv6 et VPN disponibles.</p>
+          <p>La connexion est un tunnel chiffré de bout en bout entre les deux jeux : le code d'invitation porte
+          l'adresse de l'hôte et la clé. Aucun serveur FlowMC n'est au milieu ; un relais public optionnel existe
+          seulement comme secours, avec des codes plus courts.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Peut-on se parler dans le jeu ?</summary>
+        <div class="faq__a">
+          <p>Oui : le chat de groupe de l'onglet Amis sert à se retrouver, se coordonner et lancer une partie
+          ensemble, et le chat du monde fonctionne comme dans vanilla — y compris le chat sécurisé en mode en ligne.</p>
+          <p>Le vocal passe par les mods natifs : ils peuvent utiliser votre micro quand vous l'autorisez, et
+          jamais autrement.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Puis-je héberger mon propre serveur ?</summary>
+        <div class="faq__a">
+          <p>Oui, avec <code>flowmc-server</code> : un binaire Rust, un <code>server.toml</code> lisible, un panneau web,
+          des sauvegardes, un service systemd, un Docker maison et un module NixOS. L'anticheat et le filtre de chat
+          sont actifs par défaut.</p>
+          <p>Les plugins Java (Bukkit, Spigot, Paper) ne s'exécutent pas : le serveur a ses propres mods natifs et ses
+          propres points d'accroche.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Et Realms ?</summary>
+        <div class="faq__a">
+          <p>FlowMC reprend la vérification de disponibilité de vanilla pour Realms : les écrans et icônes attendent
+          la réponse avant de faire leurs propres requêtes, comme le client Java.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 style="font-family:var(--pixel);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:40px 0 16px">Confiance &amp; projet</h2>
+    <div class="faq reveal">
+      <details>
+        <summary>FlowMC envoie-t-il des données sur moi ?</summary>
+        <div class="faq__a">
+          <p>Non. Aucune télémétrie : les rapports de crash, de benchmark et de bug restent des fichiers locaux que vous
+          décidez d'envoyer ou non.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Sous quelle licence est publié FlowMC ?</summary>
+        <div class="faq__a">
+          <p>GNU LGPL version 3 ou ultérieure pour le travail original du projet. Le code fusionné avant le passage
+          depuis MIT reste disponible sous MIT. Les dépendances gardent leurs propres licences, listées dans les
+          notices tierces.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Est-ce un produit officiel de Mojang ?</summary>
+        <div class="faq__a">
+          <p>Non. FlowMC n'est ni approuvé ni associé à Mojang ou Microsoft. Minecraft est une marque de Mojang
+          Synergies AB ; son code et ses ressources leur appartiennent, sous la licence Minecraft EULA. C'est
+          précisément pour cela que FlowMC n'en embarque aucun.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Comment les mises à jour arrivent-elles ?</summary>
+        <div class="faq__a">
+          <p>Une Nightly est produite automatiquement chaque nuit par le train de publication, après les
+          vérifications de chaque pull request, et les versions publiées restent en téléchargement à côté.</p>
+          <p>Vous remplacez le dossier par la nouvelle version : vos mondes, vos réglages et vos packs restent en
+          place, dans votre dossier de données.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Comment aider le projet ?</summary>
+        <div class="faq__a">
+          <p>Signaler un bug ou une différence avec vanilla, ouvrir une pull request, écrire un mod, ou soutenir le
+          projet sur GitHub Sponsors. La documentation explique comment le code est construit et ce qui est sûr
+          d'exécuter.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="note" style="margin-top:34px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg>
+      <p>Une question restée sans réponse ? Ouvrez une issue sur le dépôt : elle est suivie par l'équipe.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="cta__blocks" aria-hidden="true"></span>
+      <h2 style="font-size:clamp(1.5rem,2.8vw,2.2rem)">Tout est clair ? Alors, à vous de jouer.</h2>
+      <div class="hero__actions" style="justify-content:center;margin-bottom:0">
+        <a class="btn" href="telecharger.html">Télécharger FlowMC</a>
+        <a class="btn btn--ghost" href="docs.html">Lire la documentation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="brand" href="index.html"><img src="assets/img/flowmc.svg" alt=""><span>FLOWMC</span></a>
+        <p>Minecraft: Java Edition 26.3 réécrit de zéro en Rust. Sans Java, plus vite.</p>
+      </div>
+      <div>
+        <h4>Jouer</h4>
+        <ul>
+          <li><a href="telecharger.html">Télécharger</a></li>
+          <li><a href="docs.html#demarrage">Installation</a></li>
+          <li><a href="docs.html#serveur">Héberger un serveur</a></li>
+          <li><a href="docs.html#mods">Mods &amp; shaders</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Apprendre</h4>
+        <ul>
+          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="index.html#performances">Benchmarks</a></li>
+          <li><a href="docs.html#sous-le-capot">Architecture</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Communauté</h4>
+        <ul>
+          <li><a href="https://github.com/MounsTheDev/horizon-fork" rel="noopener">Dépôt GitHub</a></li>
+          <li><a href="https://github.com/sponsors/ludovic111" rel="noopener">Soutenir le projet</a></li>
+          <li><a href="https://github.com/MounsTheDev/horizon-fork/issues" rel="noopener">Issues &amp; support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>PRODUIT NON OFFICIEL DE MINECRAFT. NON APPROUVÉ PAR MOJANG NI ASSOCIÉ À EUX. Minecraft est une marque
+      de Mojang Synergies AB ; son code et ses ressources appartiennent à Mojang et Microsoft, sous la licence
+      Minecraft EULA. FlowMC est publié sous GNU LGPL v3 ou ultérieure.</p>
+      <p style="font-family:var(--mono);font-size:.72rem">© FlowMC Team</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
