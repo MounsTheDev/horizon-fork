@@ -937,7 +937,7 @@ fn local_detail(card: &Card) -> Result<catalog::Detail, String> {
 
 fn spawn(name: &str, work: impl FnOnce() + Send + 'static) {
     if let Err(e) = std::thread::Builder::new().name(name.into()).spawn(work) {
-        log::warn!("Horizon: {name} did not start: {e}");
+        log::warn!("FlowMC: {name} did not start: {e}");
     }
 }
 

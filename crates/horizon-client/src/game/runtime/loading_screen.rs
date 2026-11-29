@@ -207,7 +207,7 @@ impl Loading {
     /// and title panorama.
     pub(super) fn set_ui(&mut self, gui: UiResources, root: PathBuf) {
         log::info!(
-            "Horizon: loading the title artwork after {} ms",
+            "FlowMC: loading the title artwork after {} ms",
             self.started.elapsed().as_millis()
         );
         let additional = self
@@ -298,14 +298,14 @@ impl Loading {
                     self.title_drawn = true;
                 }
                 Ok(_) => {}
-                Err(e) => log::warn!("Horizon: loading screen frame failed: {e}"),
+                Err(e) => log::warn!("FlowMC: loading screen frame failed: {e}"),
             }
         }
         if !self.shown {
             self.shown = true;
             startup::mark("loading_screen.shown");
             log::info!(
-                "Horizon: loading screen shown after {} ms",
+                "FlowMC: loading screen shown after {} ms",
                 self.started.elapsed().as_millis()
             );
         }
@@ -351,7 +351,7 @@ impl Loading {
         })
         .map_err(|e| format!("building the world renderer: {e}"))?;
         log::info!(
-            "Horizon: world renderer ready after {} ms",
+            "FlowMC: world renderer ready after {} ms",
             self.started.elapsed().as_millis()
         );
         let renderer_ms = renderer_at.elapsed().as_millis();
@@ -411,7 +411,7 @@ impl Loading {
         );
         game.settings.save(&Game::options_path());
         log::info!(
-            "Horizon: startup handoff {} ms (renderer {} ms, start_game {} ms)",
+            "FlowMC: startup handoff {} ms (renderer {} ms, start_game {} ms)",
             handoff_at.elapsed().as_millis(),
             renderer_ms,
             game_ms

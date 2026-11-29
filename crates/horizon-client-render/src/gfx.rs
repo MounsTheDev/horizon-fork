@@ -2947,7 +2947,7 @@ impl Renderer {
         let vf = wgpu::ShaderStages::VERTEX_FRAGMENT;
         let sprite_arrays = layers.div_ceil(split).max(1);
         if sprite_arrays > 1 {
-            log::info!("Horizon: {layers} block textures in {sprite_arrays} arrays");
+            log::info!("FlowMC: {layers} block textures in {sprite_arrays} arrays");
         }
         let sprite_constants = [
             ("SPRITE_ARRAYS", f64::from(sprite_arrays)),
@@ -4676,7 +4676,7 @@ impl Renderer {
             .filter(|_| visbuffer::wanted(&device))
             .map(|f| {
                 log::info!(
-                    "Horizon: solid terrain through a visibility buffer (HORIZON_VISBUFFER)"
+                    "FlowMC: solid terrain through a visibility buffer (HORIZON_VISBUFFER)"
                 );
                 visbuffer::Visbuffer::new(
                     &device,
@@ -6239,7 +6239,7 @@ impl Renderer {
             return;
         }
         log::info!(
-            "Horizon: compact solid terrain {}",
+            "FlowMC: compact solid terrain {}",
             if want { "on" } else { "off" }
         );
         self.packed_quads = want;

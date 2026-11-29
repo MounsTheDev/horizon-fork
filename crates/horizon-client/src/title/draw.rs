@@ -238,7 +238,7 @@ impl Title {
 
                 // The footer: the build on the left, the notice on the right.
                 crate::design::divider(batch, atlas, 12.0, h - FOOTER_RULE, w - 24.0);
-                let version = format!("Horizon {} (Rust)", horizon_core::VANILLA_VERSION);
+                let version = format!("FlowMC {} (Rust)", horizon_core::VANILLA_VERSION);
                 batch.text(
                     atlas,
                     &version,

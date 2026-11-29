@@ -197,7 +197,7 @@ pub fn open(root: &Path) -> Option<Arc<PreparedFiles>> {
             Ok(files) => files.map(Arc::new),
             Err(e) if e.kind() == io::ErrorKind::NotFound => None,
             Err(e) => {
-                eprintln!("Horizon: {} not used: {e}", root.join(FILE_NAME).display());
+                eprintln!("FlowMC: {} not used: {e}", root.join(FILE_NAME).display());
                 None
             }
         }

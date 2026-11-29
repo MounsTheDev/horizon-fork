@@ -1356,7 +1356,7 @@ impl Title {
         };
         if !crate::datapack::copy_pack(&path, &dir) {
             log::warn!(
-                "Horizon: {} is not a data pack that could be copied",
+                "FlowMC: {} is not a data pack that could be copied",
                 path.display()
             );
         }
@@ -3303,7 +3303,7 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                     match crate::datapack::temp_folder() {
                         Ok(dir) => options.pack_dir = Some(dir),
                         Err(e) => {
-                            log::warn!("Horizon: no folder for data packs: {e}");
+                            log::warn!("FlowMC: no folder for data packs: {e}");
                             return Action::None;
                         }
                     }
@@ -4344,7 +4344,7 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                     let _ = STATUS.set(crate::auth::fetch_account_status(&session));
                 });
             if spawned.is_err() {
-                log::warn!("Horizon: could not start the account status fetch");
+                log::warn!("FlowMC: could not start the account status fetch");
             }
         }
         let Some(status) = STATUS.get() else {

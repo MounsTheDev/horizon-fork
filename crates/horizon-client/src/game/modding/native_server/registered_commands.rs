@@ -60,7 +60,7 @@ impl Game<'_> {
             &arguments,
         );
         for p in problems {
-            log::warn!("Horizon: a native mod's command was left out: {p}");
+            log::warn!("FlowMC: a native mod's command was left out: {p}");
         }
         let state = &mut self.native_commands;
         state.generation = state.generation.wrapping_add(1);

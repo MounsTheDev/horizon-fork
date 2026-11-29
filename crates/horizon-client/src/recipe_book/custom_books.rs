@@ -32,7 +32,7 @@ pub fn read_saved(raw: &[u8]) -> Result<(NamedTag, usize), nbt::Error> {
     let (named, used, rejected) = nbt::read_named_bounded(raw, Limits::saved(), READ_BUDGET)?;
     if rejected > 0 {
         log::warn!(
-            "Horizon: skipped {rejected} {EXTENSION} over its limits or with a repeated key;              mods' recipe books read as closed"
+            "FlowMC: skipped {rejected} {EXTENSION} over its limits or with a repeated key;              mods' recipe books read as closed"
         );
     }
     Ok((named, used))
@@ -107,7 +107,7 @@ impl CustomBooks {
             return Self::default();
         };
         let Tag::Compound(entries) = extension else {
-            log::warn!("Horizon: {EXTENSION} is not a compound; mods' recipe books read as closed");
+            log::warn!("FlowMC: {EXTENSION} is not a compound; mods' recipe books read as closed");
             return Self::default();
         };
         if entries.len() > MAX_BOOKS
@@ -115,7 +115,7 @@ impl CustomBooks {
             || !encoded_within(extension, MAX_ENCODED_BYTES)
         {
             log::warn!(
-                "Horizon: {EXTENSION} is over its limits ({MAX_BOOKS} books, {MAX_ID_BYTES}-byte \
+                "FlowMC: {EXTENSION} is over its limits ({MAX_BOOKS} books, {MAX_ID_BYTES}-byte \
                  ids, {MAX_ENCODED_BYTES} bytes); mods' recipe books read as closed"
             );
             return Self::default();
@@ -127,7 +127,7 @@ impl CustomBooks {
                 Some(flags) if valid_book_id(&id) => {
                     books.insert(id, flags);
                 }
-                _ => log::warn!("Horizon: skipped the malformed {EXTENSION} entry {id:?}"),
+                _ => log::warn!("FlowMC: skipped the malformed {EXTENSION} entry {id:?}"),
             }
         }
         Self { books }

@@ -243,7 +243,7 @@ impl Game<'_> {
         self.end_screenshot_sequence(Err("cancelled: the game is closing".into()));
         self.pad_close_output();
         if let Err(e) = self.save_for_exit() {
-            log::warn!("Horizon: failed to save the world on exit: {e}");
+            log::warn!("FlowMC: failed to save the world on exit: {e}");
         }
         self.finish_profile();
         // The client's last moment: its world is left and saved, its options and

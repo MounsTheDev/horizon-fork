@@ -13,7 +13,7 @@ fn refuse_table_count(item: &str, input: u32, answered: u32) {
         .insert(item.to_owned())
     {
         log::warn!(
-            "Horizon: an apply_enchantments part of {item} answered a count of {answered} for an input of {input}; the table's own result is used"
+            "FlowMC: an apply_enchantments part of {item} answered a count of {answered} for an input of {input}; the table's own result is used"
         );
     }
 }

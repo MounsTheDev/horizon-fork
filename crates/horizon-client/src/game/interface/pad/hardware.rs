@@ -226,7 +226,7 @@ fn play_pulse(
             Instant::now() + Duration::from_millis(u64::from(pulse.millis) + 50),
         )),
         Err(e) => {
-            log::debug!("Horizon: controller vibration: {e}");
+            log::debug!("FlowMC: controller vibration: {e}");
             None
         }
     }
@@ -283,7 +283,7 @@ impl Pads {
             }
             Err(gilrs::Error::NotImplemented(_)) => None,
             Err(e) => {
-                log::warn!("Horizon: controllers are unavailable: {e}");
+                log::warn!("FlowMC: controllers are unavailable: {e}");
                 None
             }
         };

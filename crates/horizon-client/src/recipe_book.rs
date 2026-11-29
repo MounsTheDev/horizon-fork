@@ -1051,7 +1051,7 @@ impl RecipeIndex {
         match horizon_items::recipe_sources::sources(root, overlay) {
             Ok(sources) => Self::load_from_sources(&sources),
             Err(e) => {
-                log::warn!("Horizon: recipes not shown in the book: {e}");
+                log::warn!("FlowMC: recipes not shown in the book: {e}");
                 Self::default()
             }
         }

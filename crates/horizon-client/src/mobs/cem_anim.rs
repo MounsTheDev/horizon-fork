@@ -370,13 +370,13 @@ pub(super) fn compile_animation(
             count += 1;
             if count > MAX_EXPRESSIONS {
                 log::warn!(
-                    "Horizon: custom entity model {file}: more than {MAX_EXPRESSIONS} animation \
+                    "FlowMC: custom entity model {file}: more than {MAX_EXPRESSIONS} animation \
                      expressions, the rest are left out"
                 );
                 break 'entries;
             }
             let Some(slot) = layout.slot(target, this, part) else {
-                log::warn!("Horizon: custom entity model {file}: unknown target {target}");
+                log::warn!("FlowMC: custom entity model {file}: unknown target {target}");
                 continue;
             };
             // A name that is nothing reads 0, once named in a warning: the line keeps its
@@ -385,7 +385,7 @@ pub(super) fn compile_animation(
                 layout.slot(name, this, part).or_else(|| {
                     if unknown.insert(name.to_owned()) {
                         log::warn!(
-                            "Horizon: custom entity model {file}: unknown name {name} reads 0"
+                            "FlowMC: custom entity model {file}: unknown name {name} reads 0"
                         );
                     }
                     Some(layout.zero())
@@ -393,7 +393,7 @@ pub(super) fn compile_animation(
             });
             match compiled {
                 Ok(expr) => steps.push(Step { slot, expr }),
-                Err(e) => log::warn!("Horizon: custom entity model {file}: {target}: {e}"),
+                Err(e) => log::warn!("FlowMC: custom entity model {file}: {target}: {e}"),
             }
         }
     }

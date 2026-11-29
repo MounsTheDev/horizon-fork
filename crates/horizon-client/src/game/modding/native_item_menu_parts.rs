@@ -18,7 +18,7 @@ fn refuse_stack(hook: &str, item: &str, error: super::api_values::StackReadError
         .insert((hook.to_owned(), item.to_owned()))
     {
         log::warn!(
-            "Horizon: {hook} skipped for {item}: the stack can't be given to mods ({error:?}); vanilla's answer is kept"
+            "FlowMC: {hook} skipped for {item}: the stack can't be given to mods ({error:?}); vanilla's answer is kept"
         );
     }
 }

@@ -34,7 +34,7 @@ impl Faces {
     pub fn load(root: &ResourceSource, defaults: &ResourceSource) -> Self {
         Self::try_load(root, defaults).unwrap_or_else(|error| {
             log::warn!(
-                "Horizon: no title panorama ({error}); prepare the game again in the launcher \
+                "FlowMC: no title panorama ({error}); prepare the game again in the launcher \
                  (or run horizon-prepare panorama)"
             );
             Self::colour([96, 110, 111, 255])

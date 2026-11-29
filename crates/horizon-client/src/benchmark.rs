@@ -178,8 +178,8 @@ pub fn start(requests: Sender<Request>, setup: Setup) {
         .spawn(move || {
             let control = Control(requests);
             match run(&control, setup) {
-                Ok(path) => println!("Horizon: benchmark report {}", path.display()),
-                Err(e) => eprintln!("Horizon: benchmark failed: {e}"),
+                Ok(path) => println!("FlowMC: benchmark report {}", path.display()),
+                Err(e) => eprintln!("FlowMC: benchmark failed: {e}"),
             }
             let _ = control.call("quit");
         })
@@ -343,8 +343,8 @@ fn run(control: &Control, setup: Setup) -> Result<PathBuf, String> {
         .map_err(|e| e.to_string())?;
     if setup.profile {
         match control.call(&stop_capture(&written)) {
-            Ok(done) => println!("Horizon: benchmark capture {}", text(&done["path"])),
-            Err(e) => eprintln!("Horizon: the benchmark capture failed: {e}"),
+            Ok(done) => println!("FlowMC: benchmark capture {}", text(&done["path"])),
+            Err(e) => eprintln!("FlowMC: the benchmark capture failed: {e}"),
         }
     }
     Ok(written)
@@ -663,7 +663,7 @@ fn ab_blocks(
     )?;
     if ab.first_block_outside_range {
         eprintln!(
-            "Horizon: benchmark warning: the first B block, measured before any switch, is outside the later B blocks: switching {} may reset what is measured",
+            "FlowMC: benchmark warning: the first B block, measured before any switch, is outside the later B blocks: switching {} may reset what is measured",
             switch.name
         );
     }

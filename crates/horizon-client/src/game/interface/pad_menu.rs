@@ -2156,7 +2156,7 @@ impl Game<'_> {
                 None => Ok(()),
             };
             if let Err(e) = result {
-                log::warn!("Horizon: on-screen keyboard: {e}");
+                log::warn!("FlowMC: on-screen keyboard: {e}");
             }
         } else if self.screen == Screen::Chat && self.title.is_none() {
             match text {
@@ -2221,7 +2221,7 @@ impl Game<'_> {
                 None => self.options_key(key.expect("a key"), None),
             };
             if let Err(e) = result {
-                log::warn!("Horizon: on-screen keyboard: {e}");
+                log::warn!("FlowMC: on-screen keyboard: {e}");
             }
         } else if self.title.is_some() {
             match key {
@@ -2257,7 +2257,7 @@ impl Game<'_> {
         } else if self.book.is_some()
             && let Err(e) = self.book_control(Some("done"))
         {
-            log::warn!("Horizon: on-screen keyboard: {e}");
+            log::warn!("FlowMC: on-screen keyboard: {e}");
         }
     }
 

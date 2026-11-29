@@ -1207,7 +1207,7 @@ impl Game<'_> {
                         // Enderman.hurtServer teleports inside the hurt, before
                         // the push (the mob order stays as it was).
                         if let Err(e) = self.settle_hurt_teleports() {
-                            log::warn!("Horizon: explosion: enderman teleport: {e}");
+                            log::warn!("FlowMC: explosion: enderman teleport: {e}");
                         }
                     }
                     // `ItemEntity.hurtServer`: the damage comes off `Health`

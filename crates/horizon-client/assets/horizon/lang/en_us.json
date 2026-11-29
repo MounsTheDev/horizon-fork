@@ -414,7 +414,7 @@
   "horizon.hdr.look": "Look",
   "horizon.hdr.look.horizon": "FlowMC",
   "horizon.hdr.look.vanilla": "Vanilla",
-  "Horizon: light sources and the sun shine past white. Vanilla: just as SDR.": "FlowMC: light sources and the sun shine past white. Vanilla: just as SDR.",
+  "FlowMC: light sources and the sun shine past white. Vanilla: just as SDR.": "FlowMC: light sources and the sun shine past white. Vanilla: just as SDR.",
   "Battery Mode": "Battery Mode",
   "Graphics API": "Graphics API",
   "Translucent Batching": "Translucent Batching",

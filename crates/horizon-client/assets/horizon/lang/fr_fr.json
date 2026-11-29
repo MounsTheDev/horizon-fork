@@ -1638,7 +1638,7 @@
   "horizon.hdr.look": "Rendu",
   "horizon.hdr.look.horizon": "FlowMC",
   "horizon.hdr.look.vanilla": "Vanilla",
-  "Horizon: light sources and the sun shine past white. Vanilla: just as SDR.": "FlowMC : les sources de lumière et le soleil brillent au-delà du blanc. Vanilla : comme en SDR.",
+  "FlowMC: light sources and the sun shine past white. Vanilla: just as SDR.": "FlowMC : les sources de lumière et le soleil brillent au-delà du blanc. Vanilla : comme en SDR.",
   "Full Performance": "Performance maximale",
   "The shader pack lights the world. Pick it under Shaders.": "Le pack de shaders éclaire le monde. Choisis-le dans Shaders.",
   "The shader pack's picture is shown at Paper White.": "L'image du pack de shaders est affichée au blanc papier.",

@@ -471,7 +471,7 @@ impl ClientSession {
             Some(Ok(Sent::Dropped)) => return Ok(None),
             Some(Err(e)) => {
                 log::warn!(
-                    "Horizon: could not renumber packet {id} ({state:?}) for a {} client: {e}",
+                    "FlowMC: could not renumber packet {id} ({state:?}) for a {} client: {e}",
                     self.version.name()
                 );
                 None

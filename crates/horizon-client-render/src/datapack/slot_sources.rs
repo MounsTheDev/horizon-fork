@@ -49,7 +49,7 @@ impl DataStore {
                             }
                             if cyclic && tag > id {
                                 log::warn!(
-                                    "Horizon: tags {id} and {tag} form a removal cycle; only removal edge {id} -> {tag} is ignored"
+                                    "FlowMC: tags {id} and {tag} form a removal cycle; only removal edge {id} -> {tag} is ignored"
                                 );
                                 continue;
                             }

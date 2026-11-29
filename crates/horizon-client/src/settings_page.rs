@@ -2627,7 +2627,7 @@ impl SettingsPage {
                         // The log says whether the press arrived at all: a keycap that stays
                         // waiting while the player presses a key is either a key this table
                         // does not know or an event that never reached the page.
-                        None => log::info!("Horizon: the keycap got {key:?}, which has no name"),
+                        None => log::info!("FlowMC: the keycap got {key:?}, which has no name"),
                     }
                     return Ask::None;
                 }

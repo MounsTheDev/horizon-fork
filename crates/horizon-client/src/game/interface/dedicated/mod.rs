@@ -2626,14 +2626,14 @@ impl Game<'_> {
         let integrated = self.serving.is_some();
         let warn = |message: &str| {
             if integrated {
-                log::warn!("Horizon: {message}");
+                log::warn!("FlowMC: {message}");
             } else {
                 log("WARN", message);
             }
         };
         if integrated {
             // `message` already says whether the tick panicked or failed.
-            log::error!("Horizon: {message}");
+            log::error!("FlowMC: {message}");
         } else {
             log("ERROR", &format!("The server thread panicked: {message}"));
         }

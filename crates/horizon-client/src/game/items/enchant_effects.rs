@@ -131,7 +131,7 @@ fn refuse_xp_repair_ratio(item: &str, ratio: f32) {
         .insert(item.to_owned())
     {
         log::warn!(
-            "Horizon: an xp_repair_ratio part of {item} answered {ratio}, which isn't finite; Mending's own repair is used"
+            "FlowMC: an xp_repair_ratio part of {item} answered {ratio}, which isn't finite; Mending's own repair is used"
         );
     }
 }

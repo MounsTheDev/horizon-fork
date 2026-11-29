@@ -384,11 +384,11 @@ impl Game<'_> {
             .iter()
             .position(|level| level.token == token && level.close_token == close)
         else {
-            log::warn!("Horizon: refused to close a transaction the seal does not end");
+            log::warn!("FlowMC: refused to close a transaction the seal does not end");
             return;
         };
         if self.transactions.len() > at + 1 {
-            log::warn!("Horizon: aborted a transaction left open inside the one being closed");
+            log::warn!("FlowMC: aborted a transaction left open inside the one being closed");
         }
         while self.transactions.len() > at + 1 {
             self.close_storage_transaction(false);

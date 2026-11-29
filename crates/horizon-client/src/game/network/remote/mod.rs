@@ -924,7 +924,7 @@ impl Game<'_> {
         self.join_world_rest()?;
         self.client_logging_out();
         if let Err(error) = self.join_server(address, name, None, cookies, lan, realm) {
-            log::warn!("Horizon: could not join server: {error}");
+            log::warn!("FlowMC: could not join server: {error}");
             let skip = self.settings.file.bool("skipMultiplayerWarning");
             match &mut self.title {
                 Some(title) => {
@@ -1109,7 +1109,7 @@ impl Game<'_> {
                     Ok(keys) if !keys.is_empty() => ServicesKeys::Ready(keys),
                     Ok(_) => ServicesKeys::Missing,
                     Err(why) => {
-                        log::error!("Horizon: {why}");
+                        log::error!("FlowMC: {why}");
                         ServicesKeys::Missing
                     }
                 };
@@ -2238,7 +2238,7 @@ impl Game<'_> {
         {
             Ok(table) => table.map(Arc::new),
             Err(error) => {
-                log::warn!("Horizon: refused enchantment registry: {error}");
+                log::warn!("FlowMC: refused enchantment registry: {error}");
                 return;
             }
         };
@@ -3292,7 +3292,7 @@ impl Game<'_> {
             C::Login(p) => {
                 // A client's parts, from the tags it plays with.
                 if let Err(e) = self.resolve_parts() {
-                    log::warn!("Horizon: {e}");
+                    log::warn!("FlowMC: {e}");
                 }
                 // Configuration's tags, over the block ids the parts just bound.
                 self.install_remote_tags();

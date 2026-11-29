@@ -50,7 +50,7 @@ pub(crate) fn report(modules: usize) {
     let (modules_ms, instantiate_ms) = (ms(Phase::Modules), ms(Phase::Instantiate));
     let link_ms = (ms(Phase::Group) - modules_ms - instantiate_ms).max(0.0);
     log::info!(
-        "Horizon: wasm mods loaded ({modules}): packages {:.0} ms, modules {modules_ms:.0} ms, \
+        "FlowMC: wasm mods loaded ({modules}): packages {:.0} ms, modules {modules_ms:.0} ms, \
          linking {link_ms:.0} ms, instantiation {instantiate_ms:.0} ms, subscriptions {:.0} ms, \
          initialization {:.0} ms",
         ms(Phase::Packages),

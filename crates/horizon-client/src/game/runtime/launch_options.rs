@@ -135,7 +135,7 @@ impl Options {
                 horizon_client::auth::prepare_chat_keys(true);
             }
             Ok(None) => {}
-            Err(e) => eprintln!("Horizon: not signed in: {e}"),
+            Err(e) => eprintln!("FlowMC: not signed in: {e}"),
         }
         if !o.developer_single_player {
             split::launcher::read_now();
@@ -271,7 +271,7 @@ impl Options {
                     // may still name the old switches.
                     "--server-thread" | "--game-tests" => {}
                     "--in-frame" | "--no-server-thread" => eprintln!(
-                        "Horizon: {arg} was removed: single player runs on its server thread."
+                        "FlowMC: {arg} was removed: single player runs on its server thread."
                     ),
                     // Horizon's own commands (/pregen), off by default as on vanilla.
                     "--pregen" => {

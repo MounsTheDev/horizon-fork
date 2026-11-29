@@ -549,7 +549,7 @@ impl Game<'_> {
         for button in Button::ALL {
             for action in std::mem::take(&mut self.pad.actions[button as usize]) {
                 if let Err(e) = self.pad_action(action, false) {
-                    log::warn!("Horizon: releasing controller action {action}: {e}");
+                    log::warn!("FlowMC: releasing controller action {action}: {e}");
                 }
             }
         }
@@ -565,7 +565,7 @@ impl Game<'_> {
 
     fn pad_button_logged(&mut self, event_loop: &dyn EventLoopCtl, button: Button, down: bool) {
         if let Err(e) = self.pad_button(event_loop, button, down) {
-            log::warn!("Horizon: controller {}: {e}", button.name());
+            log::warn!("FlowMC: controller {}: {e}", button.name());
         }
     }
 
@@ -649,7 +649,7 @@ impl Game<'_> {
     /// button, like a rebound keyboard key.
     fn pad_action(&mut self, action: &str, down: bool) -> Result<()> {
         let Some(route) = gamepad::route(action) else {
-            log::warn!("Horizon: controller action {action} has no handler");
+            log::warn!("FlowMC: controller action {action} has no handler");
             return Ok(());
         };
         match route {
@@ -763,7 +763,7 @@ impl Game<'_> {
         };
         self.pad.drop_stack = step == gamepad::DropStep::Stack;
         if let Err(e) = self.mapped_key(KeyCode::KeyQ, true, true, KeyCode::KeyQ, Source::Pad) {
-            log::warn!("Horizon: controller drop: {e}");
+            log::warn!("FlowMC: controller drop: {e}");
         }
     }
 
