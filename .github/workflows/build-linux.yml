@@ -55,14 +55,20 @@ jobs:
         run: |
           profile=${{ inputs.profile || 'fast' }}
           if [ "$profile" = "release" ]; then
-            cargo build -p horizon-client --release --locked
+            cargo build --release --locked -p horizon-game --bin horizon-client
             bin=target/release
           else
-            cargo build -p horizon-client --profile fast --locked
+            cargo build --profile fast --locked -p horizon-game --bin horizon-client
             bin=target/fast
           fi
           mkdir -p dist/FlowMC-linux-x86_64
-          cp "$bin/horizon-client" dist/FlowMC-linux-x86_64/FlowMC
+          if [ -x "$bin/horizon-client" ]; then
+            cp "$bin/horizon-client" dist/FlowMC-linux-x86_64/FlowMC
+          else
+            found=$(find target -maxdepth 3 -type f -name horizon-client -perm -u+x | head -1)
+            test -n "$found" || { echo "binaire horizon-client introuvable"; exit 1; }
+            cp "$found" dist/FlowMC-linux-x86_64/FlowMC
+          fi
           chmod +x dist/FlowMC-linux-x86_64/FlowMC
           cp -r packaging dist/FlowMC-linux-x86_64/ 2>/dev/null || true
           tar -C dist -czf dist/FlowMC-linux-x86_64.tar.gz FlowMC-linux-x86_64
