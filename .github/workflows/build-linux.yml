@@ -2,6 +2,14 @@ name: build-linux
 
 # Construit le client Linux sur un runner GitHub et rend un .tar.gz prêt à décompresser.
 on:
+  push:
+    branches: [main, 'flowmc/**']
+    paths:
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'packaging/**'
+      - '.github/workflows/build-linux.yml'
   workflow_dispatch:
     inputs:
       profile:
