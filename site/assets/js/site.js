@@ -5,6 +5,21 @@
   const $  = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* --- Hébergement en cadre (FreePi) : la navigation reste dans le cadre --- */
+  if (window.top !== window.self) {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a) return;
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("#") || /^(https?:|mailto:|tel:)/.test(href)) return;
+      if (a.target === "_blank") return;
+      e.preventDefault();
+      const [path, hash] = href.split("#");
+      const sep = path.includes("?") ? "&" : "?";
+      window.location.href = path + sep + "_fpf=1" + (hash ? "#" + hash : "");
+    }, true);
+  }
+
   /* --- Barre de progression + nav collée + menu mobile --- */
   const bar = $(".progress");
   const nav = $(".nav");
