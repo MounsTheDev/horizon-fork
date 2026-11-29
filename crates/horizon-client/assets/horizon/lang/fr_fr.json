@@ -1288,8 +1288,8 @@
   "horizon.settings.block.advanced.misc": "Divers",
   "horizon.settings.sound": "Son",
   "horizon.settings.press_key": "Touche…",
-  "horizon.settings.shaders": "Packs de shaders",
-  "horizon.settings.resourcepacks": "Packs de ressources",
+  "horizon.settings.shaders": "Shaders",
+  "horizon.settings.resourcepacks": "Ressources",
   "horizon.settings.open_folder": "Ouvrir le dossier",
   "horizon.settings.no_shader": "Aucun shader",
   "horizon.settings.no_shader_hint": "L'apparence du jeu, sans post-traitement",
@@ -1689,5 +1689,14 @@
   "horizon.options.menu_focus": "Focus",
   "horizon.options.menu_navigation": "Navigation des menus",
   "horizon.options.menu_pointer": "Pointeur",
-  "horizon.options.musicFrequency": "Fréquence de la musique"
+  "horizon.options.musicFrequency": "Fréquence de la musique",
+  "horizon.play.worlds_total": "mondes",
+  "horizon.play.worlds_one": "monde",
+  "horizon.play.friends_total": "amis",
+  "horizon.play.friends_one": "ami",
+  "horizon.play.servers_total": "serveurs",
+  "horizon.play.servers_one": "serveur",
+  "horizon.settings.count": "%s réglages",
+  "horizon.friends.state.sent": "Demande envoyée",
+  "horizon.friends.state.received": "Demande reçue"
 }

@@ -2109,6 +2109,23 @@ impl HudBatch {
             });
         }
     }
+    /// A quad whose four corners carry their own colour, so the GPU interpolates a gradient in
+    /// both directions: the building block of the soft blooms the pages are drawn with.
+    /// `points` run clockwise from the top left.
+    pub fn quad_colors(&mut self, atlas: &HudAtlas, points: [[f32; 2]; 4], colors: [u32; 4]) {
+        let r = atlas.white;
+        let uv = [(r.u0 + r.u1) / 2.0, (r.v0 + r.v1) / 2.0];
+        for i in [0, 1, 2, 0, 2, 3] {
+            self.vertices.push(HudVertex {
+                pos: points[i],
+                uv,
+                color: colors[i],
+                depth: 0.0,
+                glint_uv: [0.0, 0.0],
+                text: 0,
+            });
+        }
+    }
     pub fn text_width(atlas: &HudAtlas, text: &str) -> f32 {
         atlas.font.width(text)
     }

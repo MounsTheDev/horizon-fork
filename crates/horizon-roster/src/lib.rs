@@ -102,9 +102,17 @@ impl Friend {
     }
 
     /// What the list shows for this person: the pseudo they go by, and never a Friend Code.
+    /// A person nobody has named yet still gets a label of their own (the start of their code),
+    /// so two unnamed friends never read as one row and neither looks missing.
     pub fn code_label(&self) -> String {
         if self.name.is_empty() || looks_like_code(&self.name) {
-            "Joueur Horizon".to_owned()
+            let code = self.friend_code();
+            let short: String = code.chars().filter(|c| c.is_ascii_alphanumeric()).skip(2).take(6).collect();
+            if short.is_empty() {
+                "Joueur Horizon".to_owned()
+            } else {
+                format!("Joueur {short}")
+            }
         } else {
             self.name.clone()
         }

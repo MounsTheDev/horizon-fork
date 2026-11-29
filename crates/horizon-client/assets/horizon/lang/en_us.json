@@ -1544,7 +1544,7 @@
   "horizon.settings.block.advanced.misc": "Misc",
   "horizon.settings.sound": "Sound",
   "horizon.settings.press_key": "Press a key…",
-  "horizon.settings.shaders": "Shader packs",
+  "horizon.settings.shaders": "Shaders",
   "horizon.settings.resourcepacks": "Resource packs",
   "horizon.settings.open_folder": "Open folder",
   "horizon.settings.no_shader": "No shader",
@@ -1688,5 +1688,14 @@
   "horizon.settings.options_empty": "This pack declares no option on this page.",
   "horizon.settings.reset_options": "Reset",
   "horizon.settings.options_changed": "changed",
-  "horizon.settings.options_main": "Main"
+  "horizon.settings.options_main": "Main",
+  "horizon.play.worlds_total": "worlds",
+  "horizon.play.worlds_one": "world",
+  "horizon.play.friends_total": "friends",
+  "horizon.play.friends_one": "friend",
+  "horizon.play.servers_total": "servers",
+  "horizon.play.servers_one": "server",
+  "horizon.settings.count": "%s settings",
+  "horizon.friends.state.sent": "Request sent",
+  "horizon.friends.state.received": "Request received"
 }

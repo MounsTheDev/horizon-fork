@@ -38,15 +38,15 @@ impl Tab {
         match self {
             Self::Worlds => tr(
                 "horizon.play.worlds_sub",
-                "Tes sauvegardes locales, et un monde neuf",
+                "Tes mondes, et un monde neuf",
             ),
             Self::Friends => tr(
                 "horizon.play.friends_sub",
-                "Qui joue, à quoi, et le rejoindre",
+                "Qui joue, et le rejoindre",
             ),
             Self::Servers => tr(
                 "horizon.play.servers_sub",
-                "Les serveurs que tu as enregistrés",
+                "Tes serveurs enregistrés",
             ),
         }
     }
@@ -282,7 +282,7 @@ pub fn frame(w: f32, h: f32) -> Frame {
     let rail_w = crate::design::space::RAIL;
     let rail = crate::ui_layout::rect(
         "play.rail",
-        [pad, 30.0, rail_w, (h - 30.0 - 22.0).max(72.0)],
+        [pad, 30.0, rail_w, 86.0],
     );
     let tw = rail[2] - 10.0;
     let tabs = [
@@ -424,7 +424,9 @@ impl Play {
         let f = frame(w, h);
         // The roster's news, once a frame: this page reads friend requests as they arrive.
         crate::social_hub::tick();
-        design::backdrop_home(batch, atlas, [0.0, 0.0, w, h]);
+        // The page's own night, not the world behind a translucent wash: the play menu is a
+        // page of its own, drawn on the same backdrop as the other ones.
+        design::page(batch, atlas, [w, h]);
         // The rail: the way back, the page's name, then the three sections.
         design::icon_button(
             batch,
@@ -753,8 +755,20 @@ impl Play {
                     tr("horizon.friends.status.offline", "Hors ligne"),
                     design::tone(design::MUTED, 220),
                 ),
+                // The relay has not said yet: name the bond instead of an ellipsis, so a
+                // request that is still pending never reads as an empty line.
                 horizon_roster::Status::Unknown => (
-                    String::from("…"),
+                    match bond {
+                        horizon_roster::Bond::Sent => {
+                            tr("horizon.friends.state.sent", "Demande envoyée")
+                        }
+                        horizon_roster::Bond::Received => {
+                            tr("horizon.friends.state.received", "Demande reçue")
+                        }
+                        horizon_roster::Bond::Friends => {
+                            tr("horizon.friends.status.offline", "Hors ligne")
+                        }
+                    },
                     design::tone(design::MUTED, 200),
                 ),
             };
@@ -837,11 +851,13 @@ impl Play {
         if more > 0.0 && count == online {
             more = 0.0;
         }
+        let friends = if count == 1 {
+            tr("horizon.play.friends_one", "ami")
+        } else {
+            tr("horizon.play.friends_total", "amis")
+        };
         let label = format!(
-            "{} {} · {} {}",
-            count,
-            tr("horizon.play.friends_total", "amis"),
-            online,
+            "{count} {friends} · {online} {}",
             tr("horizon.friends.status.online", "en ligne"),
         );
         batch.text(
@@ -993,12 +1009,25 @@ impl Play {
         count: usize,
         more: f32,
     ) {
-        let unit = match self.tab {
-            Tab::Worlds => tr("horizon.play.worlds_total", "mondes"),
-            Tab::Friends => tr("horizon.play.friends_total", "amis"),
-            Tab::Servers => tr("horizon.play.servers_total", "serveurs"),
+        let (unit, one) = match self.tab {
+            Tab::Worlds => (
+                tr("horizon.play.worlds_total", "mondes"),
+                tr("horizon.play.worlds_one", "monde"),
+            ),
+            Tab::Friends => (
+                tr("horizon.play.friends_total", "amis"),
+                tr("horizon.play.friends_one", "ami"),
+            ),
+            Tab::Servers => (
+                tr("horizon.play.servers_total", "serveurs"),
+                tr("horizon.play.servers_one", "serveur"),
+            ),
         };
-        let label = format!("{count} {unit}");
+        let label = if count == 1 {
+            format!("{count} {one}")
+        } else {
+            format!("{count} {unit}")
+        };
         batch.text(
             atlas,
             &label,

@@ -187,34 +187,70 @@ pub fn backdrop_over(batch: &mut HudBatch, atlas: &HudAtlas, rect: [f32; 4], vei
 fn backdrop_with(batch: &mut HudBatch, atlas: &HudAtlas, [x, y, w, h]: [f32; 4], veil: u8) {
     // The page, so text keeps its contrast over the panorama.
     batch.fill(atlas, x, y, w, h, tone(PAGE, veil));
-    // A violet wash, densest at the top of the screen.
+    // A violet wash, densest at the top of the screen and gone by the middle.
     batch.fill_gradient(
         atlas,
         (x, y, w, h * 0.75),
         tone(0x1c1938, 130),
         tone(PAGE, 0),
     );
-    // A single soft bloom of the accent behind the content: one wide band fading downward, so
-    // nothing reads as a shape of its own behind the cards.
+    // The signature glow behind the content, and the same colour over the whole window so the
+    // page reads violet rather than grey. Both fade to nothing on every side: a layer that
+    // starts at a visible strength, or a rectangle working as one, leaves a seam.
+    bloom(batch, atlas, [x, y + h * 0.06, w, h * 0.72], accent(), 16, 0);
+    bloom(batch, atlas, [x, y - h * 0.18, w, h * 0.66], accent(), 24, 0);
+    // The vignette: only the bottom edge falls away, and it starts from nothing.
     batch.fill_gradient(
         atlas,
-        (x, y + h * 0.16, w, h * 0.52),
-        tone(accent(), 16),
-        tone(accent(), 0),
-    );
-    // The vignette: the top and bottom edges fall away into the page colour.
-    batch.fill_gradient(
-        atlas,
-        (x, y, w, h * 0.30),
-        tone(0x000000, 110),
+        (x, y + h * 0.72, w, h * 0.28),
         tone(0x000000, 0),
+        tone(0x000000, 120),
     );
-    batch.fill_gradient(
-        atlas,
-        (x, y + h * 0.70, w, h * 0.30),
-        tone(0x000000, 0),
-        tone(0x000000, 150),
-    );
+}
+
+/// A soft band with no visible edge, anywhere: a rectangle whose centre reaches `peak` and whose
+/// four sides fade back to `edge`, interpolated across both axes by the GPU. Every wash a page
+/// draws uses it, so no layer ever starts or stops at a visible strength and no rectangle's
+/// border shows up as a seam.
+pub fn bloom(
+    batch: &mut HudBatch,
+    atlas: &HudAtlas,
+    [x, y, w, h]: [f32; 4],
+    rgb: u32,
+    peak: u8,
+    edge: u8,
+) {
+    if w <= 0.0 || h <= 0.0 {
+        return;
+    }
+    let (cx, cy) = (x + w * 0.5, y + h * 0.5);
+    let (e, p) = (tone(rgb, edge), tone(rgb, peak));
+    let (tl, tr, br, bl) = ([x, y], [x + w, y], [x + w, y + h], [x, y + h]);
+    let c = [cx, cy];
+    // Four quarters, each with the centre at its bright corner: the shared centre vertex makes
+    // one continuous halo out of them.
+    batch.quad_colors(atlas, [tl, tr, c, c], [e, e, p, p]);
+    batch.quad_colors(atlas, [tl, c, c, bl], [e, p, p, e]);
+    batch.quad_colors(atlas, [c, c, br, bl], [p, p, e, e]);
+    batch.quad_colors(atlas, [c, tr, br, c], [p, e, e, p]);
+}
+
+/// A vertical wash over `h` that reaches `peak` halfway down: a band with feathered ends only,
+/// for the full-width gradient behind a page.
+pub fn wash(
+    batch: &mut HudBatch,
+    atlas: &HudAtlas,
+    (x, y, w, h): (f32, f32, f32, f32),
+    rgb: u32,
+    peak: u8,
+    edge: u8,
+) {
+    if h <= 0.0 {
+        return;
+    }
+    let mid = (y + h * 0.5).round();
+    batch.fill_gradient(atlas, (x, y, w, mid - y), tone(rgb, edge), tone(rgb, peak));
+    batch.fill_gradient(atlas, (x, mid, w, y + h - mid), tone(rgb, peak), tone(rgb, edge));
 }
 
 /// A panel of dark glass: what a list, a dialog or a group of settings sits in.
@@ -437,18 +473,21 @@ pub fn status_ink(rgb: u32) -> u32 {
 // The mockups' chrome: the violet page, glass cards, scaled titles, chips, tiles and fields.
 // ---------------------------------------------------------------------------------------------
 
-/// The page behind one of Horizon's full menus: near-black with a violet glow from the top, the
-/// mockups' `bg-[#07030e]` + radial `from-[#1b0b36]` (see `docs/design-system.md`).
+/// The page behind one of Horizon's full menus: the "Tokyo violet" night. Deep indigo at the
+/// top, a violet horizon low on the screen, near-black at the feet, and one cool bloom off the
+/// top right. Every layer fades away on all four sides, so the page is one continuous field of
+/// colour with no seam however the window is sized.
 pub fn page(batch: &mut HudBatch, atlas: &HudAtlas, [w, h]: [f32; 2]) {
-    batch.fill(atlas, 0.0, 0.0, w, h, tone(0x07030e, 255));
-    // The violet glow of the mockups' radial gradient, top centre fading down into the black.
-    batch.fill_gradient(atlas, (0.0, 0.0, w, h * 0.62), tone(0x1b0b36, 150), tone(0x1b0b36, 0));
-    batch.fill_gradient(
-        atlas,
-        (w * 0.12, 0.0, w * 0.76, h * 0.34),
-        tone(0x2a1152, 90),
-        tone(0x2a1152, 0),
-    );
+    // The base: indigo above, near-black below, the GPU interpolating the one quad.
+    batch.fill_gradient(atlas, (0.0, 0.0, w, h), tone(0x1a0d38, 255), tone(0x07030e, 255));
+    // The horizon: the city's light coming up low on the screen.
+    bloom(batch, atlas, [-w * 0.15, h * 0.30, w * 1.30, h * 0.90], 0x5b21b6, 96, 0);
+    // A cooler glow off the top right so the violet never reads as flat.
+    bloom(batch, atlas, [w * 0.10, -h * 0.55, w * 1.10, h * 1.15], 0x2f6bff, 34, 0);
+    // And the deep violet above, which every page keeps at the top.
+    bloom(batch, atlas, [-w * 0.2, -h * 0.55, w * 1.4, h * 0.95], 0x35137a, 110, 0);
+    // The feet: the page settles into black at the very bottom, from nothing.
+    bloom(batch, atlas, [-w * 0.2, h * 0.55, w * 1.4, h * 0.85], 0x05020a, 170, 0);
 }
 
 /// Text at `scale` times the font's size, drawn from `x, y` as its top left. Returns its width.

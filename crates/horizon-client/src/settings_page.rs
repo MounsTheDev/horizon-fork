@@ -1237,7 +1237,10 @@ impl SettingsPage {
             inside(cursor, l.done),
             true,
         );
-        let count = format!("{rows}");
+        // The number of settings the search keeps, spelled out: a bare figure beside the
+        // buttons read as a leftover.
+        let count = crate::lang::get_or("horizon.settings.count", "%s réglages")
+            .replace("%s", &rows.to_string());
         let cw = HudBatch::text_width(atlas, &count);
         batch.text(
             atlas,
