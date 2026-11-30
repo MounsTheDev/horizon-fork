@@ -4822,6 +4822,25 @@ impl Game<'_> {
         // The ToastManager draws over every screen, the title and the
         // options included: the narrator's toast follows the player there.
         self.draw_narrator_toast(&mut batch);
+        // FlowMC's notifications: the social sources are read again, the answers the panel gave
+        // are run, and the pill, its banners and the panel are drawn over everything.
+        crate::notify::poll(&crate::social_hub::game_dir());
+        while let Some(pending) = crate::notify::take_pending() {
+            match pending {
+                crate::notify::Pending::Connect(code) => {
+                    if let Err(error) =
+                        self.connect_server_with_options(&code, "", None, false, false)
+                    {
+                        log::warn!("FlowMC: could not join {code}: {error}");
+                    }
+                }
+                crate::notify::Pending::Friends => self.set_screen(Screen::Friends),
+                crate::notify::Pending::Options => self.open_options(false),
+                crate::notify::Pending::Store => {}
+            }
+        }
+        let (cursor, width, height) = (self.cursor, batch.width, batch.height);
+        crate::notify::draw(&mut batch, &self.gui.atlas, width, height, cursor);
         // Gui.extractRenderState: the debug overlay comes after the screen
         // and the toasts, so it is over everything, menus included.
         self.draw_debug_overlay(&mut batch, size);

@@ -35,6 +35,9 @@ impl Game<'_> {
         {
             return Ok(());
         }
+        if crate::notify::panel_open() && crate::notify::key(key) {
+            return Ok(());
+        }
         if key == KeyCode::Escape && self.mod_browser_back() {
             return Ok(());
         }
@@ -146,6 +149,14 @@ impl Game<'_> {
                 }
             }
             // key.advancements.
+            // FlowMC's notification panel: H opens it anywhere in the world, the same key or
+            // Escape closes it, and nothing else of the game sees those keys meanwhile.
+            KeyCode::KeyH if crate::notify::panel_open() => {
+                crate::notify::close_panel();
+            }
+            KeyCode::KeyH if self.screen == Screen::Playing => {
+                crate::notify::toggle_panel();
+            }
             KeyCode::KeyL if self.screen == Screen::Playing => {
                 self.open_advancements(false);
                 // Opened from the keybinds, like the inventory: vanilla releases

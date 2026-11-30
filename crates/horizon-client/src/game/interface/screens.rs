@@ -240,6 +240,8 @@ fn pause_icon_focus_ids(friends: bool) -> Vec<u8> {
         .collect()
 }
 const SPLIT_SETTINGS: &str = "horizon.pages.split_settings";
+/// The pause menu's notifications switch (id 33): it holds until the player clicks it again.
+const NOTIFY_SWITCH: u8 = 33;
 /// The pause menu's first id for the pages crates registered there: id `ADDED_PAGES + i` opens
 /// registered page `i`.
 const ADDED_PAGES: u8 = 40;
@@ -529,6 +531,10 @@ impl Game<'_> {
             // "Ouvrir en ligne": Horizon's friends sharing (the Play with Friends screen).
             16 => self.set_screen(Screen::Friends),
             30 => self.open_split_settings(),
+            // The notifications switch: off means silence until it is clicked again.
+            NOTIFY_SWITCH => {
+                crate::notify::toggle_enabled();
+            }
             id @ ADDED_PAGES.. => {
                 let page = usize::from(id - ADDED_PAGES);
                 self.open_options_at(false, horizon_client::options_ui::Page::Added(page));
@@ -563,10 +569,16 @@ impl Game<'_> {
                     && *i < usize::from(u8::MAX - ADDED_PAGES)
             })
             .map(|(i, page)| (page.title(), ADDED_PAGES + i as u8));
+        let notify = if crate::notify::enabled() {
+            ("horizon.notify.on", NOTIFY_SWITCH)
+        } else {
+            ("horizon.notify.off", NOTIFY_SWITCH)
+        };
         split
             .then_some((SPLIT_SETTINGS, 30))
             .into_iter()
             .chain(online)
+            .chain(std::iter::once(notify))
             .chain(added)
     }
     pub(super) fn pause_click(&mut self) -> Result<()> {

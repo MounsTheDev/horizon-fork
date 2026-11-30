@@ -110,6 +110,8 @@ static PRESENCE: OnceLock<Presence> = OnceLock::new();
 /// Announce the world this player shares with friends, so their page offers Join; `None` says it
 /// closed and the player is back in the menus.
 pub fn announce_world(share: Option<(&str, &str)>) {
+    // The player hears it too: the world is now open to friends, or private again.
+    crate::notify::world_shared(share.is_some());
     let Some(client) = PRESENCE.get().and_then(|p| p.client.as_ref()) else {
         return;
     };
