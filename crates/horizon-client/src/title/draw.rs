@@ -130,6 +130,18 @@ impl Title {
                     0.5,
                     crate::design::tone(0xffffff, 18),
                 );
+                // The rail's active section: a lavender bar on its edge and a soft halo, so
+                // the player sees which page the shell is showing.
+                if let Some(active) = shell.items.first() {
+                    crate::design::glow(batch, atlas, *active, 9.0, crate::design::ACCENT, 22);
+                    crate::design::rounded(
+                        batch,
+                        atlas,
+                        [active[0] - 4.0, active[1] + 5.0, 3.0, active[3] - 10.0],
+                        1.5,
+                        crate::design::tone(crate::design::ACCENT, 235),
+                    );
+                }
                 // The page, and its head: what the rail's first section holds.
                 crate::design::glass(batch, atlas, shell.page, 14.0);
                 crate::design::text_big(
