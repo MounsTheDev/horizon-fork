@@ -110,127 +110,21 @@ impl Title {
                 // The panorama under Horizon's lighter home veil.
                 crate::design::backdrop_home(batch, atlas, [0.0, 0.0, w, h]);
                 // The classic logo, with the "RUST EDITION" banner under it.
-                // The shell: the rail of sections, the page it opens, and the account at the
-                // rail's foot. 'Sections' is spelled 'section' where it is drawn below.
-                let shell = super::shell::layout(w, h, super::shell::Section::ALL.len());
-                crate::design::floating_panel(batch, atlas, shell.rail, 14.0);
-                // The brand mark at the rail's top, over the sections.
-                let wordmark = crate::design::text_big_width(atlas, "FlowMC", 1.5);
-                crate::design::text_big(
-                    batch,
-                    atlas,
-                    "FlowMC",
-                    shell.rail[0] + (shell.rail[2] - wordmark) / 2.0,
-                    shell.rail[1] + 9.0,
-                    1.5,
-                    crate::design::ink(),
-                    true,
-                );
+                super::draw_logo(atlas, batch, w);
+                let col = preset_buttons::menu_column(w, h);
+
+                // The card behind the six buttons, and the rule over the player's strip.
+                crate::design::floating_panel(batch, atlas, [col.x, col.y, col.w, col.h], 14.0);
                 crate::design::rounded(
                     batch,
                     atlas,
-                    [shell.rail[0] + 10.0, shell.rail[1] + 26.0, shell.rail[2] - 20.0, 1.0],
+                    [col.x + 10.0, col.rule_y, col.w - 20.0, 1.0],
                     0.5,
-                    crate::design::tone(0xffffff, 18),
-                );
-                // The rail's active section: a lavender bar on its edge and a soft halo, so
-                // the player sees which page the shell is showing.
-                if let Some(active) = shell.items.first() {
-                    crate::design::glow(batch, atlas, *active, 9.0, crate::design::ACCENT, 22);
-                    crate::design::rounded(
-                        batch,
-                        atlas,
-                        [active[0] - 4.0, active[1] + 5.0, 3.0, active[3] - 10.0],
-                        1.5,
-                        crate::design::tone(crate::design::ACCENT, 235),
-                    );
-                }
-                // The page, and its head: what the rail's first section holds.
-                crate::design::glass(batch, atlas, shell.page, 14.0);
-                crate::design::text_big(
-                    batch,
-                    atlas,
-                    &lang::get_or("horizon.play.title", "Jouer"),
-                    shell.page[0] + 16.0,
-                    shell.page[1] + 14.0,
-                    1.6,
-                    crate::design::ink(),
-                    false,
-                );
-                batch.text(
-                    atlas,
-                    &crate::design::fit(
-                        atlas,
-                        &lang::get_or(
-                            "horizon.play.subtitle",
-                            "Reprends ta partie, ou crée un monde",
-                        ),
-                        shell.page[2] - 32.0,
-                    ),
-                    shell.page[0] + 16.0,
-                    shell.page[1] + 36.0,
-                    crate::design::muted(),
-                    false,
-                );
-                // How many worlds the player has, between the head and the buttons.
-                let worlds = self.saves.read_dir().map(|d| d.count()).unwrap_or(0);
-                batch.text(
-                    atlas,
-                    &crate::design::fit(
-                        atlas,
-                        &format!("{worlds} {}", lang::get_or("horizon.title.worlds", "mondes")),
-                        shell.page[2] - 32.0,
-                    ),
-                    shell.page[0] + 16.0,
-                    shell.page[1] + 47.0,
-                    crate::design::tone(crate::design::ACCENT, 210),
-                    true,
+                    crate::design::tone(0xffffff, 16),
                 );
 
-                // The label over the recent worlds, or the empty page's invitation.
-                if crate::title::list_worlds(&self.saves).is_empty() {
-                    let line = lang::get_or(
-                        "horizon.play.empty",
-                        "Aucun monde pour le moment",
-                    );
-                    let sub = lang::get_or(
-                        "horizon.play.empty_sub",
-                        "Crée ton premier monde : il apparaîtra ici.",
-                    );
-                    let lw = crate::design::text_big_width(atlas, &line, 1.2);
-                    crate::design::text_big(
-                        batch,
-                        atlas,
-                        &line,
-                        shell.page[0] + (shell.page[2] - lw) / 2.0,
-                        shell.page[1] + 124.0,
-                        1.2,
-                        crate::design::ink_soft(),
-                        false,
-                    );
-                    let sw = HudBatch::text_width(atlas, &sub);
-                    batch.text(
-                        atlas,
-                        &crate::design::fit(atlas, &sub, shell.page[2] - 48.0),
-                        shell.page[0] + (shell.page[2] - sw.min(shell.page[2] - 48.0)) / 2.0,
-                        shell.page[1] + 146.0,
-                        crate::design::muted(),
-                        false,
-                    );
-                }
-                // The label over the recent worlds, when there are some.
-                if !crate::title::list_worlds(&self.saves).is_empty() {
-                    batch.text(
-                        atlas,
-                        &lang::get_or("horizon.play.recent", "Mondes récents"),
-                        shell.page[0] + 16.0,
-                        shell.page[1] + 100.0,
-                        crate::design::tone(crate::design::MUTED, 235),
-                        true,
-                    );
-                }
-                // The player's strip at the rail's foot: the avatar, the name, the way in.
-                let strip = shell.account;
+                // The player's strip at the card's foot: the avatar, the name, the way in.
+                let strip = col.player;
                 let hovered = cursor.0 >= strip[0]
                     && cursor.0 < strip[0] + strip[2]
                     && cursor.1 >= strip[1]
@@ -342,21 +236,14 @@ impl Title {
                 crate::social_hub::tick();
                 crate::social_hub::draw_toasts(atlas, batch, w);
 
-                // The footer, inside the page: the build on the left, the notice on the right.
-                let foot = shell.page[1] + shell.page[3] - 20.0;
-                crate::design::divider(
-                    batch,
-                    atlas,
-                    shell.page[0] + 12.0,
-                    foot,
-                    shell.page[2] - 24.0,
-                );
+                // The footer: the build on the left, the notice on the right.
+                crate::design::divider(batch, atlas, 12.0, h - FOOTER_RULE, w - 24.0);
                 let version = format!("FlowMC {} (Rust)", horizon_core::VANILLA_VERSION);
                 batch.text(
                     atlas,
                     &version,
-                    shell.page[0] + 12.0,
-                    foot + 6.0,
+                    12.0,
+                    h - 14.0,
                     crate::design::tone(crate::design::MUTED, 255),
                     true,
                 );
@@ -368,7 +255,7 @@ impl Title {
                     "Not affiliated with Mojang or Microsoft",
                 );
                 let tw = HudBatch::text_width(atlas, notice).ceil();
-                let rect = [w - tw - 12.0, foot + 6.0, tw, 10.0];
+                let rect = [w - tw - 12.0, h - 14.0, tw, 10.0];
                 self.credits_button.set(rect);
                 crate::widgets::record(notice, rect, true);
                 let inside = cursor.0 >= rect[0]
@@ -974,12 +861,6 @@ impl Title {
                 // The mockups' rows lead with an icon and end with a count: the main menu's
                 // first six buttons take that layout, the quiet row below keeps its centred text.
                 let glyph = match b.id {
-                    // The shell's rail, in its order.
-                    30 => Some("play"),
-                    31 => Some("users"),
-                    32 => Some("store"),
-                    33 => Some("settings"),
-                    34 => Some("plus"),
                     1 => Some("compass"),
                     4 => Some("globe"),
                     21 => Some("store"),

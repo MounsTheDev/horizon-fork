@@ -2,7 +2,6 @@
 //! SelectWorldScreen, CreateWorldScreen layouts), drawn as HUD quads.
 #[path = "title/preset_buttons.rs"]
 mod preset_buttons;
-mod shell;
 use crate::{
     dialog_screen::BOX,
     game_rules_screen::{Exit, RulesScreen},
@@ -2792,7 +2791,7 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
         }
         if matches!(self.mode, Mode::Main) {
             // The player's strip at the card's foot: the one way into the profile.
-            let strip = shell::layout(w, h, shell::Section::ALL.len()).account;
+            let strip = preset_buttons::menu_column(w, h).player;
             if x >= strip[0] && x < strip[0] + strip[2] && y >= strip[1] && y < strip[1] + strip[3]
             {
                 self.open_social(crate::social_hub::Tab::Profile);
@@ -2973,39 +2972,6 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                 Action::None
             }
             (Mode::QuitConfirm, Some(81)) => Action::Quit,
-            // The shell's rail: each section opens its page, and the last of the four is the
-            // options screen itself.
-            (Mode::Main, Some(30)) => {
-                self.focused_button = None;
-                self.open_play(crate::play_page::Tab::Worlds);
-                Action::None
-            }
-            (Mode::Main, Some(31)) => {
-                self.focused_button = None;
-                self.open_social(crate::social_hub::Tab::Friends);
-                Action::None
-            }
-            (Mode::Main, Some(32)) => {
-                self.focused_button = None;
-                self.open_marketplace();
-                Action::None
-            }
-            (Mode::Main, Some(33)) => Action::Options,
-            // The page's recent worlds: the row's own id picks its world.
-            (Mode::Main, Some(id @ 40..=42)) => {
-                let worlds = crate::title::list_worlds(&self.saves);
-                if let Some(world) = worlds.get((id - 40) as usize).cloned() {
-                    self.focused_button = None;
-                    self.play(world);
-                }
-                Action::None
-            }
-            // The page's second button: a world from scratch.
-            (Mode::Main, Some(34)) => {
-                self.focused_button = None;
-                self.mode = self.new_world();
-                Action::None
-            }
             (Mode::Main, Some(3)) => Action::Options,
             (Mode::Main, Some(21)) => {
                 self.open_marketplace();
