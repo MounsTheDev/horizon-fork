@@ -2991,6 +2991,15 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                 Action::None
             }
             (Mode::Main, Some(33)) => Action::Options,
+            // The page's recent worlds: the row's own id picks its world.
+            (Mode::Main, Some(id @ 40..=42)) => {
+                let worlds = crate::title::list_worlds(&self.saves);
+                if let Some(world) = worlds.get((id - 40) as usize).cloned() {
+                    self.focused_button = None;
+                    self.play(world);
+                }
+                Action::None
+            }
             // The page's second button: a world from scratch.
             (Mode::Main, Some(34)) => {
                 self.focused_button = None;

@@ -172,6 +172,17 @@ impl Title {
                     true,
                 );
 
+                // The label over the recent worlds, when there are some.
+                if !crate::title::list_worlds(&self.saves).is_empty() {
+                    batch.text(
+                        atlas,
+                        &lang::get_or("horizon.play.recent", "Mondes récents"),
+                        shell.page[0] + 16.0,
+                        shell.page[1] + 100.0,
+                        crate::design::tone(crate::design::MUTED, 235),
+                        true,
+                    );
+                }
                 // The player's strip at the rail's foot: the avatar, the name, the way in.
                 let strip = shell.account;
                 let hovered = cursor.0 >= strip[0]
@@ -285,14 +296,21 @@ impl Title {
                 crate::social_hub::tick();
                 crate::social_hub::draw_toasts(atlas, batch, w);
 
-                // The footer: the build on the left, the notice on the right.
-                crate::design::divider(batch, atlas, 12.0, h - FOOTER_RULE, w - 24.0);
+                // The footer, inside the page: the build on the left, the notice on the right.
+                let foot = shell.page[1] + shell.page[3] - 20.0;
+                crate::design::divider(
+                    batch,
+                    atlas,
+                    shell.page[0] + 12.0,
+                    foot,
+                    shell.page[2] - 24.0,
+                );
                 let version = format!("FlowMC {} (Rust)", horizon_core::VANILLA_VERSION);
                 batch.text(
                     atlas,
                     &version,
-                    12.0,
-                    h - 14.0,
+                    shell.page[0] + 12.0,
+                    foot + 6.0,
                     crate::design::tone(crate::design::MUTED, 255),
                     true,
                 );
@@ -304,7 +322,7 @@ impl Title {
                     "Not affiliated with Mojang or Microsoft",
                 );
                 let tw = HudBatch::text_width(atlas, notice).ceil();
-                let rect = [w - tw - 12.0, h - 14.0, tw, 10.0];
+                let rect = [w - tw - 12.0, foot + 6.0, tw, 10.0];
                 self.credits_button.set(rect);
                 crate::widgets::record(notice, rect, true);
                 let inside = cursor.0 >= rect[0]

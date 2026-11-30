@@ -197,6 +197,23 @@ impl Title {
                     trailing: None,
                     action: None,
                 });
+                // The three most recent worlds, under the two ways in: the page is the way
+                // back into a world, so it lists them instead of hiding them behind a click.
+                let recent = crate::title::list_worlds(&self.saves);
+                for (i, world) in recent.iter().take(3).enumerate() {
+                    buttons.push(Button {
+                        x: page[0] + 16.0,
+                        y: page[1] + 112.0 + i as f32 * 32.0,
+                        w: page[2] - 32.0,
+                        h: 28.0,
+                        label: world.name.clone(),
+                        enabled: true,
+                        id: 40 + i as u8,
+                        icon: None,
+                        trailing: Some(("chevron-right", 9.0)),
+                        action: None,
+                    });
+                }
                 // The way out, at the rail's foot, under the account strip.
                 let quit = shell.quit;
                 buttons.push(Button {
