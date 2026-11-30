@@ -122,6 +122,7 @@ impl Game<'_> {
         };
         sharing.host.stop();
         crate::social_hub::announce_world(None);
+        crate::notify::world_shared(false);
         horizon_hooks::engine::sharing(None);
         if sharing.opened_lan {
             self.lan_close(true);
@@ -138,6 +139,7 @@ impl Game<'_> {
         if let Some(mut sharing) = self.friends.take() {
             sharing.host.stop();
             crate::social_hub::announce_world(None);
+            crate::notify::world_shared(false);
             horizon_hooks::engine::sharing(None);
         }
     }
@@ -171,6 +173,7 @@ impl Game<'_> {
                     // peuvent rejoindre avec le code.
                     let code = sharing.code.as_deref().unwrap_or("");
                     crate::social_hub::announce_world(Some((&world, code)));
+                    crate::notify::world_shared(true);
                     horizon_hooks::engine::sharing(Some((&world, code)));
                 }
                 HostEvent::WrongCode { count } => {
