@@ -280,6 +280,10 @@ impl Title {
                 phases(crate::screen_draw::RenderPhase::Background, batch);
                 self.draw_solo_page(atlas, batch, cursor, (w, h), worlds, *selected);
             }
+            Mode::WorldMods { .. } => {
+                phases(crate::screen_draw::RenderPhase::Background, batch);
+                self.draw_world_mods(atlas, batch, (w, h), cursor);
+            }
             Mode::Create {
                 name,
                 seed,

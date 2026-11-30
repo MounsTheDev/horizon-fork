@@ -32,4 +32,5 @@ pub fn register_friend_hooks() {
 
 pub mod game;
 pub mod notify;
+pub mod world_mods;
 pub mod orb_limits;

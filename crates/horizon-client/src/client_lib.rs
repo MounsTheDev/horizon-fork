@@ -173,6 +173,7 @@ pub mod social_hub;
 pub mod social_page;
 pub mod social_screen;
 pub mod world_geometry;
+pub mod world_mods;
 pub use horizon_server_files as server;
 pub mod controller_notice;
 pub mod server_packs;

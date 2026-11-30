@@ -2,6 +2,7 @@
 //! SelectWorldScreen, CreateWorldScreen layouts), drawn as HUD quads.
 #[path = "title/preset_buttons.rs"]
 mod preset_buttons;
+mod world_mods;
 use crate::{
     dialog_screen::BOX,
     game_rules_screen::{Exit, RulesScreen},
@@ -285,6 +286,10 @@ pub enum Mode {
         focused: bool,
         /// The installed mods' biome regions differ from the world's (`edit_world`).
         adopt_regions: bool,
+    },
+    /// The mods one world runs, and whether each is on for it (`title/world_mods.rs`).
+    WorldMods {
+        world: WorldEntry,
     },
     Backup {
         world: WorldEntry,
@@ -2186,6 +2191,10 @@ impl Title {
             Mode::Edit { .. } => {
                 ScreenInfo::new("edit_world", get("selectWorld.edit.title", "Edit World"))
             }
+            Mode::WorldMods { .. } => ScreenInfo::new(
+                "world_mods",
+                get("horizon.worldmods.title", "Mods de ce monde"),
+            ),
             // EditWorldScreen.makeBackupAndShowToast: a GenericWaitingScreen.
             Mode::Backup { .. } => ScreenInfo::new(
                 "backup",
@@ -3068,6 +3077,18 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                 self.preparing = true;
                 Action::None
             }
+            // The world's mods: the list of what it runs, one row per mod.
+            (Mode::Select { worlds, selected }, Some(16)) => {
+                if let Some(world) = selected.and_then(|i| worlds.get(i)).cloned() {
+                    self.set_mode(Mode::WorldMods { world });
+                }
+                Action::None
+            }
+            // Its Back button returns to the world list.
+            (Mode::WorldMods { .. }, Some(12)) => {
+                self.return_to_list(None);
+                Action::None
+            }
             (Mode::Select { worlds, selected }, Some(id @ 13..=15)) => {
                 let Some(world) = selected.and_then(|i| worlds.get(i)).cloned() else {
                     return Action::None;
@@ -3186,6 +3207,11 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                 } else if id == 30 {
                     self.icons.borrow_mut().clear();
                 }
+                Action::None
+            }
+            // A click on a row of the world's mods flips it, and the file remembers.
+            (Mode::WorldMods { .. }, None) => {
+                self.press_world_mods(x, y, (w, h));
                 Action::None
             }
             (Mode::Edit { focused, .. }, None) => {

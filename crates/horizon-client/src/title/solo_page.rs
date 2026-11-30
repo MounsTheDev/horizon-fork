@@ -25,6 +25,7 @@ pub(super) struct Frame {
     pub edit: [f32; 4],
     pub delete: [f32; 4],
     pub recreate: [f32; 4],
+    pub mods: [f32; 4],
 }
 
 impl Frame {
@@ -60,7 +61,7 @@ pub(super) fn frame(w: f32, h: f32) -> Frame {
     );
     let foot = crate::ui_layout::rect("solo.foot", [m, h - foot_h - m, w - m * 2.0, foot_h]);
     let half = ((foot[2] - 18.0) / 2.0).floor();
-    let third = ((foot[2] - 24.0) / 3.0).floor();
+    let third = ((foot[2] - 30.0) / 4.0).floor();
     let play = crate::ui_layout::rect("solo.play", [foot[0] + 6.0, foot[1] + 6.0, half, 20.0]);
     let create = crate::ui_layout::rect(
         "solo.create",
@@ -71,6 +72,10 @@ pub(super) fn frame(w: f32, h: f32) -> Frame {
     let recreate = crate::ui_layout::rect(
         "solo.recreate",
         [delete[0] + third + 6.0, edit[1], third, 16.0],
+    );
+    let mods = crate::ui_layout::rect(
+        "solo.mods",
+        [recreate[0] + third + 6.0, edit[1], third, 16.0],
     );
     Frame {
         back,
@@ -87,6 +92,7 @@ pub(super) fn frame(w: f32, h: f32) -> Frame {
         edit,
         delete,
         recreate,
+        mods,
     }
 }
 

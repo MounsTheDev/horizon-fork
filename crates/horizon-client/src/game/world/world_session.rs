@@ -155,6 +155,25 @@ impl Game<'_> {
                 }
             }
         }
+        // The world's own mod list: what it turns on and what it leaves out, read before its
+        // tables are staged and applied through the same switches the Mods page uses.
+        if create.is_none() {
+            let dir = std::env::current_dir()?.join("saves").join(folder);
+            let choice = horizon_client::world_mods::read(&dir);
+            if !choice.is_empty() {
+                let mut enabled = self.settings.mods.enabled.clone();
+                for id in &choice.on {
+                    enabled.insert(id.clone());
+                }
+                for id in &choice.off {
+                    enabled.remove(id);
+                }
+                self.settings.mods.enabled = enabled;
+                self.settings.mods.disabled = choice.off.clone();
+                self.switch_mods();
+                self.sync_native_switches();
+            }
+        }
         self.join_world_rest()?;
         // Create World's data packs, in the world before it opens.
         if let Some(dir) = create.and_then(|o| o.pack_dir.as_deref()) {
