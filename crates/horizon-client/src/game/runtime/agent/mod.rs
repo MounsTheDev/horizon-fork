@@ -633,6 +633,10 @@ impl Game<'_> {
             }),
             Mode::Marketplace => json!({ "mode": "marketplace" }),
             Mode::Gate => json!({ "mode": "account_gate" }),
+            Mode::WorldMods { world } => json!({
+                "mode": "world-mods",
+                "world": world.folder,
+            }),
             Mode::QuitConfirm => json!({ "mode": "quit_confirm" }),
             Mode::Select {
                 worlds: list,
