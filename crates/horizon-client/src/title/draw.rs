@@ -115,11 +115,14 @@ impl Title {
                 let shell = super::shell::layout(w, h, super::shell::Section::ALL.len());
                 crate::design::floating_panel(batch, atlas, shell.rail, 14.0);
                 // The brand mark at the rail's top, over the sections.
-                batch.text(
+                let wordmark = crate::design::text_big_width(atlas, "FlowMC", 1.5);
+                crate::design::text_big(
+                    batch,
                     atlas,
                     "FlowMC",
-                    shell.rail[0] + 12.0,
-                    shell.rail[1] + 11.0,
+                    shell.rail[0] + (shell.rail[2] - wordmark) / 2.0,
+                    shell.rail[1] + 9.0,
+                    1.5,
                     crate::design::ink(),
                     true,
                 );
@@ -184,6 +187,37 @@ impl Title {
                     true,
                 );
 
+                // The label over the recent worlds, or the empty page's invitation.
+                if crate::title::list_worlds(&self.saves).is_empty() {
+                    let line = lang::get_or(
+                        "horizon.play.empty",
+                        "Aucun monde pour le moment",
+                    );
+                    let sub = lang::get_or(
+                        "horizon.play.empty_sub",
+                        "Crée ton premier monde : il apparaîtra ici.",
+                    );
+                    let lw = crate::design::text_big_width(atlas, &line, 1.2);
+                    crate::design::text_big(
+                        batch,
+                        atlas,
+                        &line,
+                        shell.page[0] + (shell.page[2] - lw) / 2.0,
+                        shell.page[1] + 124.0,
+                        1.2,
+                        crate::design::ink_soft(),
+                        false,
+                    );
+                    let sw = HudBatch::text_width(atlas, &sub);
+                    batch.text(
+                        atlas,
+                        &crate::design::fit(atlas, &sub, shell.page[2] - 48.0),
+                        shell.page[0] + (shell.page[2] - sw.min(shell.page[2] - 48.0)) / 2.0,
+                        shell.page[1] + 146.0,
+                        crate::design::muted(),
+                        false,
+                    );
+                }
                 // The label over the recent worlds, when there are some.
                 if !crate::title::list_worlds(&self.saves).is_empty() {
                     batch.text(
