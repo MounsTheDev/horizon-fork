@@ -812,6 +812,7 @@ impl Mode {
             Self::Play => "play_page",
             Self::Marketplace => "marketplace",
             Self::Gate => "account_gate",
+            Self::WorldMods { .. } => "world_mods",
             Self::QuitConfirm => "quit_confirm",
             Self::Realms(_) => "realms",
             Self::Select { .. } => "world_select",

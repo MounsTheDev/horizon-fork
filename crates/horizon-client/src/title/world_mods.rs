@@ -79,7 +79,7 @@ impl Title {
         };
         batch.text(
             atlas,
-            &crate::crate::design::fit(atlas, &world.name, f.card[2] - 20.0),
+            &crate::design::fit(atlas, &world.name, f.card[2] - 20.0),
             f.card[0] + 10.0,
             f.card[1] + 24.0,
             crate::design::muted(),
@@ -107,7 +107,7 @@ impl Title {
             crate::design::glass_row(batch, atlas, row, 8.0, hot);
             batch.text(
                 atlas,
-                &crate::crate::design::fit(atlas, title, row[2] - 60.0),
+                &crate::design::fit(atlas, title, row[2] - 60.0),
                 row[0] + 8.0,
                 row[1] + (row[3] - 8.0) / 2.0,
                 crate::design::ink(),
