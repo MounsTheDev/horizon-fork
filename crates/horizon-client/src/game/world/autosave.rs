@@ -124,6 +124,26 @@ impl Game<'_> {
     /// generated chunk is saved, hundreds at a time, encoded and written on
     /// the region writer meanwhile.
     pub(super) fn save_game_with(&mut self, wait: bool) -> Result<()> {
+        // The player hears how the save went: silently saved stays in the panel, a failure
+        // stays until it is read.
+        let name = self
+            .world_root
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        match self.save_game_inner(wait) {
+            Ok(()) => {
+                crate::notify::world_saved(true, &name);
+                Ok(())
+            }
+            Err(error) => {
+                crate::notify::world_saved(false, &error.to_string());
+                Err(error)
+            }
+        }
+    }
+
+    fn save_game_inner(&mut self, wait: bool) -> Result<()> {
         if self.remote.is_some() {
             return Ok(());
         }

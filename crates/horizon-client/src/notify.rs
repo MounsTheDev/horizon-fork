@@ -461,6 +461,9 @@ pub fn poll(dir: &Path) {
     if !due {
         return;
     }
+    // A development build shows one of each kind, so the pill, the banners and the panel can be
+    // seen without waiting for a friend.
+    demo();
     let rows = crate::social_hub::roster_rows();
     let unread = crate::social_chat::unread_count(dir);
     // Built first, pushed after: `push` takes the lock again, and it is not reentrant.
