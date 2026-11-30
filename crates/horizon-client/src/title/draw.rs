@@ -110,21 +110,70 @@ impl Title {
                 // The panorama under Horizon's lighter home veil.
                 crate::design::backdrop_home(batch, atlas, [0.0, 0.0, w, h]);
                 // The classic logo, with the "RUST EDITION" banner under it.
-                super::draw_logo(atlas, batch, w);
-                let col = preset_buttons::menu_column(w, h);
-
-                // The card behind the six buttons, and the rule over the player's strip.
-                crate::design::floating_panel(batch, atlas, [col.x, col.y, col.w, col.h], 14.0);
+                // The shell: the rail of sections, the page it opens, and the account at the
+                // rail's foot. 'Sections' is spelled 'section' where it is drawn below.
+                let shell = super::shell::layout(w, h, super::shell::Section::ALL.len());
+                crate::design::floating_panel(batch, atlas, shell.rail, 14.0);
+                // The brand mark at the rail's top, over the sections.
+                batch.text(
+                    atlas,
+                    "FlowMC",
+                    shell.rail[0] + 12.0,
+                    shell.rail[1] + 11.0,
+                    crate::design::ink(),
+                    true,
+                );
                 crate::design::rounded(
                     batch,
                     atlas,
-                    [col.x + 10.0, col.rule_y, col.w - 20.0, 1.0],
+                    [shell.rail[0] + 10.0, shell.rail[1] + 26.0, shell.rail[2] - 20.0, 1.0],
                     0.5,
-                    crate::design::tone(0xffffff, 16),
+                    crate::design::tone(0xffffff, 18),
+                );
+                // The page, and its head: what the rail's first section holds.
+                crate::design::glass(batch, atlas, shell.page, 14.0);
+                crate::design::text_big(
+                    batch,
+                    atlas,
+                    &lang::get_or("horizon.play.title", "Jouer"),
+                    shell.page[0] + 16.0,
+                    shell.page[1] + 14.0,
+                    1.6,
+                    crate::design::ink(),
+                    false,
+                );
+                batch.text(
+                    atlas,
+                    &crate::design::fit(
+                        atlas,
+                        &lang::get_or(
+                            "horizon.play.subtitle",
+                            "Reprends ta partie, ou crée un monde",
+                        ),
+                        shell.page[2] - 32.0,
+                    ),
+                    shell.page[0] + 16.0,
+                    shell.page[1] + 36.0,
+                    crate::design::muted(),
+                    false,
+                );
+                // How many worlds the player has, between the head and the buttons.
+                let worlds = self.saves.read_dir().map(|d| d.count()).unwrap_or(0);
+                batch.text(
+                    atlas,
+                    &crate::design::fit(
+                        atlas,
+                        &format!("{worlds} {}", lang::get_or("horizon.title.worlds", "mondes")),
+                        shell.page[2] - 32.0,
+                    ),
+                    shell.page[0] + 16.0,
+                    shell.page[1] + 47.0,
+                    crate::design::tone(crate::design::ACCENT, 210),
+                    true,
                 );
 
-                // The player's strip at the card's foot: the avatar, the name, the way in.
-                let strip = col.player;
+                // The player's strip at the rail's foot: the avatar, the name, the way in.
+                let strip = shell.account;
                 let hovered = cursor.0 >= strip[0]
                     && cursor.0 < strip[0] + strip[2]
                     && cursor.1 >= strip[1]
@@ -861,6 +910,12 @@ impl Title {
                 // The mockups' rows lead with an icon and end with a count: the main menu's
                 // first six buttons take that layout, the quiet row below keeps its centred text.
                 let glyph = match b.id {
+                    // The shell's rail, in its order.
+                    30 => Some("play"),
+                    31 => Some("users"),
+                    32 => Some("store"),
+                    33 => Some("settings"),
+                    34 => Some("plus"),
                     1 => Some("compass"),
                     4 => Some("globe"),
                     21 => Some("store"),

@@ -149,46 +149,62 @@ impl Title {
                 ]
             }
             Mode::Main => {
-                let col = menu_column(w, h);
-                let big = |i: usize, label: &str, enabled: bool, id: u8| Button {
-                    x: col.x + CARD_PAD,
-                    y: col.top + i as f32 * col.row,
-                    w: col.w - CARD_PAD * 2.0,
-                    h: col.bh,
-                    label: label.into(),
-                    enabled,
-                    id,
-                    icon: None,
-                    trailing: None,
-                    action: None,
-                };
-                let mut buttons = vec![
-                    // The one main action: Play, which opens the page holding the worlds, the
-                    // friends online and the servers.
-                    big(0, &lang::get_or("horizon.play.title", "Jouer"), true, 1),
-                    big(1, &lang::get_or("horizon.title.marketplace", "Marketplace"), true, 21),
-                    big(2, &lang::get_or("gui.friends.open", "Amis"), true, 5),
-                ];
-                // The two-button row: Options and Quit Game, side by side.
-                let half = Button {
-                    x: col.bottom[0],
-                    y: col.bottom[1],
-                    w: col.bottom[2],
-                    h: col.bottom[3],
-                    label: lang::get_or("menu.options", "Options"),
-                    enabled: true,
-                    id: 3,
-                    icon: None,
-                    trailing: None,
-                    action: None,
-                };
-                buttons.push(half.does(crate::widgets::Action::Options));
+                // The shell: the rail of sections on the left, the page they open on the right.
+                let shell = super::shell::layout(w, h, super::shell::Section::ALL.len());
+                let mut buttons = Vec::new();
+                for (i, section) in super::shell::Section::ALL.iter().enumerate() {
+                    let (key, _icon, id) = section.rows();
+                    let rect = shell.items[i];
+                    buttons.push(Button {
+                        x: rect[0],
+                        y: rect[1],
+                        w: rect[2],
+                        h: rect[3],
+                        label: lang::get_or(key, key),
+                        enabled: true,
+                        id: id as u8,
+                        icon: None,
+                        trailing: None,
+                        action: None,
+                    });
+                }
+                // The page the rail opens: the two ways into a world, side by side.
+                let page = shell.page;
+                let big_h = 30.0;
+                let w1 = ((page[2] - 40.0) * 0.56).floor();
+                let w2 = page[2] - 40.0 - w1 - 8.0;
                 buttons.push(Button {
-                    x: col.bottom[0] + col.bottom[2] + 6.0,
-                    y: col.bottom[1],
-                    w: col.bottom[2],
-                    h: col.bottom[3],
-                    label: lang::get_or("menu.quit", "Quit Game"),
+                    x: page[0] + 16.0,
+                    y: page[1] + 62.0,
+                    w: w1,
+                    h: big_h,
+                    label: lang::get_or("horizon.play.title", "Jouer"),
+                    enabled: true,
+                    id: 1,
+                    icon: None,
+                    trailing: None,
+                    action: None,
+                });
+                buttons.push(Button {
+                    x: page[0] + 16.0 + w1 + 8.0,
+                    y: page[1] + 62.0,
+                    w: w2,
+                    h: big_h,
+                    label: lang::get_or("selectWorld.create", "Créer un monde"),
+                    enabled: true,
+                    id: 34,
+                    icon: None,
+                    trailing: None,
+                    action: None,
+                });
+                // The way out, at the rail's foot, under the account strip.
+                let quit = shell.quit;
+                buttons.push(Button {
+                    x: quit[0],
+                    y: quit[1],
+                    w: quit[2],
+                    h: quit[3],
+                    label: lang::get_or("menu.quit", "Quitter"),
                     enabled: true,
                     id: 2,
                     icon: None,
