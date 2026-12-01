@@ -184,9 +184,19 @@ impl Options {
             .parent()
             .ok_or("missing executable directory")?
             .join("resources");
+        // Resources, in order: the folder beside the executable (a normal install), the copy this
+        // single-file executable carries and unpacks itself, then a prepared folder in the game
+        // directory (a development build).
+        let embedded = if sibling.join("horizon-resources.json").exists() {
+            None
+        } else {
+            horizon_client::embedded::resources()
+        };
         let mut o = Self {
             resources: if sibling.join("horizon-resources.json").exists() {
                 sibling
+            } else if let Some(unpacked) = embedded {
+                unpacked
             } else {
                 std::path::Path::new(".local/horizon-client").join(horizon_core::VANILLA_VERSION)
             },
