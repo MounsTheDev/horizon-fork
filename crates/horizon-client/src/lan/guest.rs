@@ -907,7 +907,7 @@ impl Guest {
                 channel: passage_sync::CHANNEL.into(),
                 data,
             })),
-            Err(e) => log::debug!("Horizon: passage sync not sent: {e}"),
+            Err(e) => log::debug!("FlowMC: passage sync not sent: {e}"),
         }
     }
     /// [`Self::send`] of a `ChunksBiomes` whose body is `packet.encode()`, the same

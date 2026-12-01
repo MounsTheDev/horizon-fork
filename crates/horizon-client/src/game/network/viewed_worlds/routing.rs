@@ -162,7 +162,7 @@ impl Game<'_> {
         let Err(error) = self.route_viewed_levels(data) else {
             return Ok(());
         };
-        log::warn!("Horizon: {error}");
+        log::warn!("FlowMC: {error}");
         let reason = Text::translate(
             "disconnect.genericReason",
             &[Text::literal(error.to_string())],

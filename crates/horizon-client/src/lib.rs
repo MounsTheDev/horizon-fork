@@ -26,9 +26,12 @@ static ALLOCATOR: horizon_threads::GameAllocator = horizon_threads::GAME_ALLOCAT
 #[cfg(feature = "friends")]
 pub fn register_friend_hooks() {
     if horizon_hooks::register(&horizon_friends::game::HOOKS).is_err() {
-        log::warn!("Horizon: the Play with Friends hook was registered too late");
+        log::warn!("FlowMC: the Play with Friends hook was registered too late");
     }
 }
 
 pub mod game;
+pub mod embedded;
+pub mod notify;
+pub mod world_mods;
 pub mod orb_limits;

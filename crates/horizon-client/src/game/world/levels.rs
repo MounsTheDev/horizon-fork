@@ -880,7 +880,7 @@ impl Game<'_> {
                 return;
             }
             if Instant::now() >= deadline {
-                log::warn!("Horizon: the chunks of the saved tickets did not load");
+                log::warn!("FlowMC: the chunks of the saved tickets did not load");
                 return;
             }
             self.update_world();
@@ -1379,7 +1379,7 @@ impl Game<'_> {
             && !notes.is_empty()
         {
             log::info!(
-                "Horizon: {wall:.1} ms tick was busy with: {}",
+                "FlowMC: {wall:.1} ms tick was busy with: {}",
                 slowest_steps(&notes)
             );
         }

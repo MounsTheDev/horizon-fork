@@ -327,7 +327,7 @@ impl LiveFeatures {
                 {
                     Ok(f) => Some(Arc::new(f)),
                     Err(e) => {
-                        eprintln!("Horizon: feature {name} cannot be placed: {e}");
+                        eprintln!("FlowMC: feature {name} cannot be placed: {e}");
                         None
                     }
                 }
@@ -345,7 +345,7 @@ impl LiveFeatures {
                 {
                     Ok(f) => Some(Arc::new(f)),
                     Err(e) => {
-                        eprintln!("Horizon: placed feature {name} cannot be placed: {e}");
+                        eprintln!("FlowMC: placed feature {name} cannot be placed: {e}");
                         None
                     }
                 }
@@ -376,7 +376,7 @@ impl LiveFeatures {
         match self.decode_inline(json) {
             Ok(feature) => Some(feature),
             Err(e) => {
-                eprintln!("Horizon: inline feature cannot be placed: {e}");
+                eprintln!("FlowMC: inline feature cannot be placed: {e}");
                 None
             }
         }
@@ -406,7 +406,7 @@ impl LiveFeatures {
         match feature.place(world, random, origin, self.blocks) {
             Ok(placed) => placed,
             Err(e) => {
-                eprintln!("Horizon: placing {label} failed: {e}");
+                eprintln!("FlowMC: placing {label} failed: {e}");
                 false
             }
         }
@@ -428,7 +428,7 @@ impl LiveFeatures {
         match feature.place(world, random, origin, self.blocks) {
             Ok(placed) => placed,
             Err(e) => {
-                eprintln!("Horizon: placing {name} failed: {e}");
+                eprintln!("FlowMC: placing {name} failed: {e}");
                 false
             }
         }

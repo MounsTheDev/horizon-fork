@@ -1,10 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-  <title>Horizon</title>
-  <clipPath id="tile"><rect width="16" height="16" rx="3.5"/></clipPath>
-  <g clip-path="url(#tile)">
-    <rect width="16" height="16" fill="#16181f"/>
-    <g fill="#ecedf3"><rect x="4" y="3" width="2" height="4"/><rect x="10" y="3" width="2" height="4"/></g>
-    <g fill="#ecedf3" opacity=".36"><rect x="4" y="8" width="2" height="4"/><rect x="10" y="8" width="2" height="4"/></g>
-    <rect y="7" width="16" height="1" fill="#9a86ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="FlowMC">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a68bff"/>
+      <stop offset=".52" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6dcff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- bloc d'améthyste -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.4"/>
+
+  <!-- F : hampe + deux barres -->
+  <g fill="url(#fg)">
+    <rect x="19" y="16" width="9" height="32" rx="2"/>
+    <rect x="19" y="16" width="27" height="9" rx="2"/>
+    <rect x="19" y="30" width="19" height="8" rx="2"/>
   </g>
+
+  <!-- onde de flux -->
+  <path d="M34 47c3.6-4.4 7.2-4.4 10.8 0s7.2 4.4 10.8 0"
+        fill="none" stroke="#f0e9ff" stroke-opacity=".8" stroke-width="3.4" stroke-linecap="round"/>
 </svg>

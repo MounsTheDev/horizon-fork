@@ -60,7 +60,7 @@ pub fn register() {
     for result in late.chain(PAGES.into_iter().map(pages::register)) {
         if let Err(e) = result {
             // The executable registered after starting the game: a bug, not a player's problem.
-            log::warn!("Horizon: an in-game part did not register: {e}");
+            log::warn!("FlowMC: an in-game part did not register: {e}");
         }
     }
 }

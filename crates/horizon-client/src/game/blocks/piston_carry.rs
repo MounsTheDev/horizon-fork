@@ -225,7 +225,7 @@ impl Game<'_> {
                     Ok(None) => None,
                     Err(_) => {
                         log::warn!(
-                            "Horizon: unreadable attachments on the block entity in the moving piston at {} {} {}; it lands without them",
+                            "FlowMC: unreadable attachments on the block entity in the moving piston at {} {} {}; it lands without them",
                             pos.x,
                             pos.y,
                             pos.z
@@ -246,7 +246,7 @@ impl Game<'_> {
                 );
             }
             None => log::warn!(
-                "Horizon: unreadable block entity in the moving piston at {} {} {}; it lands without it",
+                "FlowMC: unreadable block entity in the moving piston at {} {} {}; it lands without it",
                 pos.x,
                 pos.y,
                 pos.z

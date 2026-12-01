@@ -180,7 +180,7 @@ impl Game<'_> {
         self.settings = match self.settings.with_option(&key, &value) {
             Ok(next) => next,
             Err(reason) => {
-                log::warn!("Horizon: the settings page sent {key} = {value:?}, refused: {reason}");
+                log::warn!("FlowMC: the settings page sent {key} = {value:?}, refused: {reason}");
                 if let Some(page) = &mut self.settings_page {
                     page.refuse(reason);
                 }
@@ -197,7 +197,7 @@ impl Game<'_> {
         // The same for applying it: a renderer that cannot take the change (a video mode the
         // monitor does not offer) puts the old settings back rather than ending the game.
         if let Err(e) = self.handle_option_events(events.clone()) {
-            log::warn!("Horizon: {key} = {value:?} could not be applied: {e}");
+            log::warn!("FlowMC: {key} = {value:?} could not be applied: {e}");
             self.settings = previous;
             let _ = self.handle_option_events(events);
             if let Some(page) = &mut self.settings_page {
@@ -228,7 +228,7 @@ impl Game<'_> {
                 self.settings.horizon.shader_pack = name.unwrap_or_default();
                 self.settings.save(&Self::options_path());
                 if let Err(e) = self.handle_option_events(vec![Event::ShaderPack]) {
-                    log::warn!("Horizon: the shader pack could not be loaded: {e}");
+                    log::warn!("FlowMC: the shader pack could not be loaded: {e}");
                 }
                 if let Some(page) = &mut self.settings_page {
                     page.set_pack_dirs(&Self::game_dir(), &self.settings.horizon.shader_pack);
@@ -274,7 +274,7 @@ impl Game<'_> {
             }
         }
         if let Err(e) = self.handle_option_events(vec![Event::Changed]) {
-            log::warn!("Horizon: a section reset could not be applied: {e}");
+            log::warn!("FlowMC: a section reset could not be applied: {e}");
         }
         if let Some(page) = &mut self.settings_page {
             page.refresh(&self.settings.to_file());
@@ -304,7 +304,7 @@ impl Game<'_> {
             }
         }
         if let Err(e) = self.handle_option_events(vec![Event::Changed]) {
-            log::warn!("Horizon: the settings reset could not be applied: {e}");
+            log::warn!("FlowMC: the settings reset could not be applied: {e}");
         }
         self.load_language(&self.settings.language.clone());
         if let Some(page) = &mut self.settings_page {

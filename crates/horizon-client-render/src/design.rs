@@ -21,9 +21,9 @@ pub fn tone(rgb: u32, alpha: u8) -> u32 {
 /// pages drawn at different times still line up. Nothing outside it belongs in a layout.
 pub mod space {
     /// A page's distance to the window's edge.
-    pub const SIDE: f32 = 12.0;
+    pub const SIDE: f32 = 16.0;
     /// A card's inner margin.
-    pub const GUT: f32 = 16.0;
+    pub const GUT: f32 = 18.0;
     /// Between two blocks.
     pub const GAP: f32 = 8.0;
     /// Between two lines of one block.
@@ -33,30 +33,30 @@ pub mod space {
     /// A secondary row: a result, a pack.
     pub const ROW_M: f32 = 32.0;
     /// A compact row: a setting, a rule.
-    pub const ROW_S: f32 = 22.0;
+    pub const ROW_S: f32 = 26.0;
     /// The head line: back button, title, page action.
     pub const TITLE: f32 = 20.0;
     /// A pill or a row's button.
     pub const PILL: f32 = 20.0;
     /// The sections rail, the same width on every page that has one.
-    pub const RAIL: f32 = 112.0;
+    pub const RAIL: f32 = 118.0;
 }
 
-pub const PAGE: u32 = 0x0d0e13;
-pub const PLATE_SOFT: u32 = 0x181a22;
-pub const PLATE: u32 = 0x20222c;
-pub const SURFACE: u32 = 0x16181f;
-pub const SURFACE_HI: u32 = 0x1d2029;
-pub const RULE: u32 = 0x24262f;
-pub const EDGE: u32 = 0x2c2f3c;
-pub const INK: u32 = 0xecedf3;
-pub const INK_SOFT: u32 = 0xc5c7d1;
-pub const MUTED: u32 = 0x8b8f9c;
-pub const ACCENT: u32 = 0x9a86ff;
+pub const PAGE: u32 = 0x08060f;
+pub const PLATE_SOFT: u32 = 0x141029;
+pub const PLATE: u32 = 0x1b1536;
+pub const SURFACE: u32 = 0x120e27;
+pub const SURFACE_HI: u32 = 0x191233;
+pub const RULE: u32 = 0x2a2148;
+pub const EDGE: u32 = 0x3d3069;
+pub const INK: u32 = 0xf0ecfa;
+pub const INK_SOFT: u32 = 0xb4a9cf;
+pub const MUTED: u32 = 0x7d7199;
+pub const ACCENT: u32 = 0xb39dff;
 /// The deeper violet a main action's face is drawn in, with its hovered version and edge.
-pub const PRIMARY: u32 = 0x6d5cd8;
-pub const PRIMARY_HI: u32 = 0x7d6ce6;
-pub const PRIMARY_EDGE: u32 = 0x8c7df2;
+pub const PRIMARY: u32 = 0x7c5cff;
+pub const PRIMARY_HI: u32 = 0x9a7dff;
+pub const PRIMARY_EDGE: u32 = 0xa68bff;
 pub const DANGER: u32 = 0xf07a68;
 pub const SUCCESS: u32 = 0x45c27a;
 
@@ -131,6 +131,40 @@ pub fn rounded(batch: &mut HudBatch, atlas: &HudAtlas, [x, y, w, h]: [f32; 4], r
     batch.fill_arc(atlas, [x + w - r, y + r], [0.0, r], [0.0, FRAC_PI_2], color);
     batch.fill_arc(atlas, [x + w - r, y + h - r], [0.0, r], [FRAC_PI_2, PI], color);
     batch.fill_arc(atlas, [x + r, y + h - r], [0.0, r], [PI, PI + FRAC_PI_2], color);
+}
+
+
+/// A rounded plate shaded top to bottom: the mock's cards are never flat, the light comes from
+/// above. `top` and `bottom` are already-toned colours; the seam is invisible because both
+/// slices share the same width and radius.
+pub fn gradient_plate(
+    batch: &mut HudBatch,
+    atlas: &HudAtlas,
+    [x, y, w, h]: [f32; 4],
+    r: f32,
+    top: u32,
+    bottom: u32,
+) {
+    if w <= 1.0 || h <= 1.0 {
+        return;
+    }
+    rounded(batch, atlas, [x, y, w, h], r, bottom);
+    let upper = (h * 0.56).max(2.0);
+    rounded(batch, atlas, [x, y, w, upper], r, top);
+}
+
+/// The one-pixel light line a card catches along its top edge.
+pub fn top_light(batch: &mut HudBatch, atlas: &HudAtlas, [x, y, w, h]: [f32; 4], r: f32) {
+    if w <= 2.0 * r + 2.0 || h < 2.0 {
+        return;
+    }
+    rounded(
+        batch,
+        atlas,
+        [x + r, y + 1.0, w - 2.0 * r, 1.0],
+        0.5,
+        tone(0xffffff, 26),
+    );
 }
 
 /// A rounded box with a one-pixel edge: the edge colour, then the fill inside it.
@@ -336,11 +370,14 @@ pub fn field(batch: &mut HudBatch, atlas: &HudAtlas, [x, y, w, h]: [f32; 4], foc
         glow(batch, atlas, [x, y, w, h], 7.0, accent(), 26);
     }
     let edge = if focused {
-        tone(accent(), 235)
+        tone(accent(), 255)
     } else {
-        tone(EDGE, 230)
+        tone(EDGE, 225)
     };
-    boxed(batch, atlas, [x, y, w, h], 7.0, tone(0x101219, 235), edge);
+    boxed(batch, atlas, [x, y, w, h], 10.0, tone(0x140d28, 240), edge);
+    if focused {
+        rounded(batch, atlas, [x + 8.0, y + 1.0, (w - 16.0).max(2.0), 1.0], 0.5, tone(0xffffff, 30));
+    }
 }
 
 /// How a button looks right now.
@@ -368,12 +405,23 @@ pub fn button(
     if primary {
         // The main action: a deeper violet face, so its white label keeps its contrast and the
         // accent stays the one colour that means "this is the button".
-        let (face, edge) = match state {
-            ButtonState::Normal => (tone(PRIMARY, 255), tone(PRIMARY_EDGE, 255)),
-            ButtonState::Hover => (tone(PRIMARY_HI, 255), tone(PRIMARY_EDGE, 255)),
-            ButtonState::Disabled => (tone(PLATE, 230), tone(EDGE, 210)),
+        let (top, bottom, edge) = match state {
+            ButtonState::Normal => (tone(PRIMARY_HI, 255), tone(PRIMARY, 255), tone(PRIMARY_EDGE, 255)),
+            ButtonState::Hover => (tone(0xb9a4ff, 255), tone(PRIMARY_HI, 255), tone(0xc4b1ff, 255)),
+            ButtonState::Disabled => (tone(PLATE, 230), tone(PLATE, 230), tone(EDGE, 210)),
         };
-        boxed(batch, atlas, [x, y, w, h], r, face, edge);
+        rounded(batch, atlas, [x, y, w, h], r, edge);
+        gradient_plate(
+            batch,
+            atlas,
+            [x + 1.0, y + 1.0, w - 2.0, h - 2.0],
+            (r - 1.0).max(0.0),
+            top,
+            bottom,
+        );
+        if state != ButtonState::Disabled {
+            rounded(batch, atlas, [x + r, y + 1.5, (w - 2.0 * r).max(2.0), 1.0], 0.5, tone(0xffffff, 70));
+        }
         return;
     }
     let (fill, edge) = match state {
@@ -479,7 +527,7 @@ pub fn status_ink(rgb: u32) -> u32 {
 /// colour with no seam however the window is sized.
 pub fn page(batch: &mut HudBatch, atlas: &HudAtlas, [w, h]: [f32; 2]) {
     // The base: indigo above, near-black below, the GPU interpolating the one quad.
-    batch.fill_gradient(atlas, (0.0, 0.0, w, h), tone(0x1a0d38, 255), tone(0x07030e, 255));
+    batch.fill_gradient(atlas, (0.0, 0.0, w, h), tone(0x1d1140, 255), tone(0x06030c, 255));
     // The horizon: the city's light coming up low on the screen.
     bloom(batch, atlas, [-w * 0.15, h * 0.30, w * 1.30, h * 0.90], 0x5b21b6, 96, 0);
     // A cooler glow off the top right so the violet never reads as flat.
@@ -537,17 +585,26 @@ pub fn text_big_width(atlas: &HudAtlas, text: &str, scale: f32) -> f32 {
 
 /// A glass card: `110822` at 85%, a hairline light edge, and a soft black shadow below.
 pub fn glass(batch: &mut HudBatch, atlas: &HudAtlas, [x, y, w, h]: [f32; 4], r: f32) {
-    rounded(batch, atlas, [x + 1.0, y + 2.0, w, h], r, tone(0x000000, 90));
-    rounded(batch, atlas, [x, y, w, h], r, tone(0xffffff, 20));
-    rounded(batch, atlas, [x + 1.0, y + 1.0, w - 2.0, h - 2.0], (r - 1.0).max(0.0), tone(0x110822, 232));
+    // The drop shadow, then the edge, then the shaded face: light from above, never flat.
+    rounded(batch, atlas, [x + 1.0, y + 3.0, w, h], r, tone(0x000000, 110));
+    rounded(batch, atlas, [x, y, w, h], r, tone(0xa68bff, 30));
+    gradient_plate(
+        batch,
+        atlas,
+        [x + 1.0, y + 1.0, w - 2.0, h - 2.0],
+        (r - 1.0).max(0.0),
+        tone(0x1a1233, 238),
+        tone(0x0c0719, 240),
+    );
+    top_light(batch, atlas, [x + 1.0, y + 1.0, w - 2.0, h - 2.0], (r - 1.0).max(0.0));
 }
 
 /// A glass row inside a card: a little lighter than the page, brighter while hovered.
 pub fn glass_row(batch: &mut HudBatch, atlas: &HudAtlas, [x, y, w, h]: [f32; 4], r: f32, hovered: bool) {
     let (fill, edge) = if hovered {
-        (tone(0x190d33, 240), tone(0x9a86ff, 120))
+        (tone(0x261a4a, 245), tone(ACCENT, 150))
     } else {
-        (tone(0x120924, 225), tone(0xffffff, 18))
+        (tone(0x140e2a, 225), tone(0xa68bff, 26))
     };
     rounded(batch, atlas, [x + 1.0, y + 2.0, w, h], r, tone(0x000000, 70));
     rounded(batch, atlas, [x, y, w, h], r, edge);

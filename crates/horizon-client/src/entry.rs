@@ -33,7 +33,7 @@ pub fn prepare() -> Startup {
         Ok((launch, options))
     })();
     let (launch, options) = result.unwrap_or_else(|error| {
-        eprintln!("Horizon: {error}");
+        eprintln!("FlowMC: {error}");
         std::process::exit(game::exit_code::USAGE);
     });
     let Some(options) = options else {
@@ -62,7 +62,7 @@ pub fn installed(patched: &[(&str, &[&str], bool)]) {
 
 fn installation_refusals(patched: &[(&str, &[&str], bool)]) -> Vec<String> {
     patched.iter().filter(|(_, _, installed)| !installed).map(|(target, mods, _)| {
-        format!("Horizon: {}: {target}: a patched copy was already installed; the game was not started", mods.join(", "))
+        format!("FlowMC: {}: {target}: a patched copy was already installed; the game was not started", mods.join(", "))
     }).collect()
 }
 
@@ -148,7 +148,7 @@ pub fn start<G>(
         thread,
     );
     // The log's first line names the build, so a bug report that carries the log says which one it was.
-    log::info!("Horizon {}", crash::version());
+    log::info!("FlowMC {}", crash::version());
     // Mods' startup bars and lines (`RegistrationContext::progress`), before they register.
     game::startup_progress::install(side == "server");
     // Mod loading emits refusals; both client and dedicated logs must exist first.
@@ -215,7 +215,7 @@ pub fn start<G>(
         let missing_mods = game::dedicated::is_missing_mods_refusal(error.as_ref());
         let usage = error.is::<game::UsageError>() || missing_mods;
         if !missing_mods {
-            log::error!("Horizon: {error}");
+            log::error!("FlowMC: {error}");
         }
         logging::flush();
         // The report's path is the last line on stderr (crash::SAVED_LINE).
@@ -459,7 +459,7 @@ mod installation_tests {
                 ("game::other", &["third"], true)
             ]),
             vec![
-                "Horizon: first, second: game::tick: a patched copy was already installed; the game was not started"
+                "FlowMC: first, second: game::tick: a patched copy was already installed; the game was not started"
             ]
         );
         assert!(super::installation_refusals(&[]).is_empty());

@@ -2545,7 +2545,7 @@ impl Streaming {
                 }
                 Some(other) => self.deferred.push(other),
                 None => {
-                    log::warn!("Horizon: chunk generation did not finish before saving");
+                    log::warn!("FlowMC: chunk generation did not finish before saving");
                     break;
                 }
             }

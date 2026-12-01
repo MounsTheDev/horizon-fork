@@ -61,7 +61,7 @@ jobs:
         run: |
           $profile = "${{ inputs.profile || 'fast' }}"
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          Copy-Item "target/$profile/horizon-client.exe" dist/Horizon.exe
+          Copy-Item "target/$profile/horizon-client.exe" dist/FlowMC.exe
           # The account server's public settings, so sign-in works out of the
           # box. The anon key is public by design; the service_role key must
           # never be set as a secret here or written into the file.
@@ -79,10 +79,10 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
 
-      - name: Upload Horizon.exe
+      - name: Upload FlowMC.exe
         uses: actions/upload-artifact@v4
         with:
-          name: horizon-windows-${{ inputs.profile || 'fast' }}-${{ github.sha }}
+          name: flowmc-windows-${{ inputs.profile || 'fast' }}-${{ github.sha }}
           path: dist/*
           if-no-files-found: error
           retention-days: 30

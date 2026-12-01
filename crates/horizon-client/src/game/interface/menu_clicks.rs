@@ -771,6 +771,12 @@ impl Game<'_> {
         }
     }
     pub(super) fn click_inventory(&mut self, right: bool) {
+        // FlowMC's notifications sit over the world: a click inside the panel or on the pill is
+        // theirs, and never reaches what is under it.
+        let (x, y) = self.cursor;
+        if crate::notify::click(x, y) {
+            return;
+        }
         if self.mod_browser_press(right) || self.mount_click(right) {
             return;
         }

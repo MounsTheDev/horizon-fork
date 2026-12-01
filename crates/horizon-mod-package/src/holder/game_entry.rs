@@ -30,7 +30,7 @@ pub fn acquire(selection: &LaunchArguments) -> Option<Capture> {
             Ok(())
         })();
         if let Err(error) = result {
-            eprintln!("Horizon: cannot acquire launcher cache leases: {error}");
+            eprintln!("FlowMC: cannot acquire launcher cache leases: {error}");
             std::process::exit(78);
         }
         return None;
@@ -65,7 +65,7 @@ pub fn acquire(selection: &LaunchArguments) -> Option<Capture> {
     match result {
         Ok(capture) => Some(capture),
         Err(error) => {
-            eprintln!("Horizon: {error}");
+            eprintln!("FlowMC: {error}");
             std::process::exit(78);
         }
     }

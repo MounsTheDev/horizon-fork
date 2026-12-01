@@ -326,12 +326,12 @@ fn open_with(
     }
     for id in changed {
         log::warn!(
-            "Horizon: biome region {id} differs from the world's saved regions; the saved ones stay until the world adopts the installed regions"
+            "FlowMC: biome region {id} differs from the world's saved regions; the saved ones stay until the world adopts the installed regions"
         );
     }
     for id in returned {
         log::warn!(
-            "Horizon: the mod of biome region {id} is installed again; the world keeps vanilla's biomes there until it adopts the installed regions"
+            "FlowMC: the mod of biome region {id} is installed again; the world keeps vanilla's biomes there until it adopts the installed regions"
         );
     }
     Ok(Some(record))

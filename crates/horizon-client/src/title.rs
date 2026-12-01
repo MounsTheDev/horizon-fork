@@ -2,6 +2,7 @@
 //! SelectWorldScreen, CreateWorldScreen layouts), drawn as HUD quads.
 #[path = "title/preset_buttons.rs"]
 mod preset_buttons;
+mod world_mods;
 use crate::{
     dialog_screen::BOX,
     game_rules_screen::{Exit, RulesScreen},
@@ -285,6 +286,10 @@ pub enum Mode {
         focused: bool,
         /// The installed mods' biome regions differ from the world's (`edit_world`).
         adopt_regions: bool,
+    },
+    /// The mods one world runs, and whether each is on for it (`title/world_mods.rs`).
+    WorldMods {
+        world: WorldEntry,
     },
     Backup {
         world: WorldEntry,
@@ -807,6 +812,7 @@ impl Mode {
             Self::Play => "play_page",
             Self::Marketplace => "marketplace",
             Self::Gate => "account_gate",
+            Self::WorldMods { .. } => "world_mods",
             Self::QuitConfirm => "quit_confirm",
             Self::Realms(_) => "realms",
             Self::Select { .. } => "world_select",
@@ -1356,7 +1362,7 @@ impl Title {
         };
         if !crate::datapack::copy_pack(&path, &dir) {
             log::warn!(
-                "Horizon: {} is not a data pack that could be copied",
+                "FlowMC: {} is not a data pack that could be copied",
                 path.display()
             );
         }
@@ -2186,6 +2192,10 @@ impl Title {
             Mode::Edit { .. } => {
                 ScreenInfo::new("edit_world", get("selectWorld.edit.title", "Edit World"))
             }
+            Mode::WorldMods { .. } => ScreenInfo::new(
+                "world_mods",
+                get("horizon.worldmods.title", "Mods de ce monde"),
+            ),
             // EditWorldScreen.makeBackupAndShowToast: a GenericWaitingScreen.
             Mode::Backup { .. } => ScreenInfo::new(
                 "backup",
@@ -3068,6 +3078,18 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                 self.preparing = true;
                 Action::None
             }
+            // The world's mods: the list of what it runs, one row per mod.
+            (Mode::Select { worlds, selected }, Some(16)) => {
+                if let Some(world) = selected.and_then(|i| worlds.get(i)).cloned() {
+                    self.set_mode(Mode::WorldMods { world });
+                }
+                Action::None
+            }
+            // Its Back button returns to the world list.
+            (Mode::WorldMods { .. }, Some(12)) => {
+                self.return_to_list(None);
+                Action::None
+            }
             (Mode::Select { worlds, selected }, Some(id @ 13..=15)) => {
                 let Some(world) = selected.and_then(|i| worlds.get(i)).cloned() else {
                     return Action::None;
@@ -3188,6 +3210,11 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                 }
                 Action::None
             }
+            // A click on a row of the world's mods flips it, and the file remembers.
+            (Mode::WorldMods { .. }, None) => {
+                self.press_world_mods(x, y, (w, h));
+                Action::None
+            }
             (Mode::Edit { focused, .. }, None) => {
                 *focused = y >= edit_top(h) + 39.0
                     && y < edit_top(h) + 59.0
@@ -3303,7 +3330,7 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                     match crate::datapack::temp_folder() {
                         Ok(dir) => options.pack_dir = Some(dir),
                         Err(e) => {
-                            log::warn!("Horizon: no folder for data packs: {e}");
+                            log::warn!("FlowMC: no folder for data packs: {e}");
                             return Action::None;
                         }
                     }
@@ -4344,7 +4371,7 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                     let _ = STATUS.set(crate::auth::fetch_account_status(&session));
                 });
             if spawned.is_err() {
-                log::warn!("Horizon: could not start the account status fetch");
+                log::warn!("FlowMC: could not start the account status fetch");
             }
         }
         let Some(status) = STATUS.get() else {

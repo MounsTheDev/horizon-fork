@@ -44,7 +44,7 @@ fn refuse_no_durability(item: &str) {
         .insert(item.to_owned())
     {
         log::warn!(
-            "Horizon: E_COMBINE_REPAIR_NO_DURABILITY: an is_combine_repairable part of {item} answered true for a stack with no maximum damage; the crafting grid keeps vanilla's false"
+            "FlowMC: E_COMBINE_REPAIR_NO_DURABILITY: an is_combine_repairable part of {item} answered true for a stack with no maximum damage; the crafting grid keeps vanilla's false"
         );
     }
 }

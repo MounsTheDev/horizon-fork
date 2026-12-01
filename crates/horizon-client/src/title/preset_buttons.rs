@@ -259,6 +259,14 @@ impl Title {
                         world.is_some_and(WorldEntry::can_edit),
                         15,
                     ),
+                    b(
+                        f.mods[0],
+                        f.mods[1],
+                        f.mods[2],
+                        &lang::get_or("horizon.worldmods.button", "Mods"),
+                        selected.is_some(),
+                        16,
+                    ),
                 ];
                 for button in &mut buttons {
                     if button.id != 12 {
@@ -266,6 +274,18 @@ impl Title {
                     }
                 }
                 buttons
+            }
+            Mode::WorldMods { .. } => {
+                let f = super::world_mods::frame(w, h);
+                vec![b(
+                    f.back[0],
+                    f.back[1],
+                    f.back[2],
+                    &lang::get_or("gui.back", "Retour"),
+                    true,
+                    12,
+                )
+                .does(crate::widgets::Action::Back)]
             }
             Mode::Create {
                 creative, options, ..

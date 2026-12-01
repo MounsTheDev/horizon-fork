@@ -12,7 +12,7 @@ pub fn main_with(
         .expect("engine seal provider must be installed once before startup");
     // Platform instrumentation must precede registration and the first mod guard.
     if let Err(error) = mod_api::__private::initialize() {
-        eprintln!("Horizon: refusing startup because mod instrumentation is unavailable: {error}");
+        eprintln!("FlowMC: refusing startup because mod instrumentation is unavailable: {error}");
         std::process::exit(1);
     }
     if let Err(error) = horizon_engine_slots::install_platform(horizon_engine_slots::Platform {
@@ -25,7 +25,7 @@ pub fn main_with(
         profiler_summary: mod_api::__private::profiler::summary,
         profiler_firefox_profile: mod_api::__private::profiler::firefox_profile,
     }) {
-        eprintln!("Horizon: {error}");
+        eprintln!("FlowMC: {error}");
         std::process::exit(1);
     }
     let exe = std::env::current_exe();
@@ -38,7 +38,7 @@ pub fn main_with(
     let native = match native {
         Ok(native) => native,
         Err(error) => {
-            eprintln!("Horizon: {error}");
+            eprintln!("FlowMC: {error}");
             std::process::exit(1);
         }
     };
@@ -118,12 +118,12 @@ pub fn main_with(
                 Ok(resolution)
             })
             .unwrap_or_else(|error| {
-                eprintln!("Horizon: mod load refused: {error}");
+                eprintln!("FlowMC: mod load refused: {error}");
                 horizon_client::logging::flush();
                 std::process::exit(1);
             });
             for warning in &order.warnings {
-                log::warn!("Horizon: {warning}");
+                log::warn!("FlowMC: {warning}");
             }
             // What every level.dat this game saves records (`fml.LoadingModList`).
             horizon_client::save::level_mods::set_loaded(Some(
@@ -152,7 +152,7 @@ pub fn main_with(
             for &id in &ids {
                 for slot in slots.iter().filter(|slot| slot.id() == id) {
                     if let Err(error) = mod_points::register(slot) {
-                        log::error!("Horizon: {id}: {error}");
+                        log::error!("FlowMC: {id}: {error}");
                         horizon_client::logging::flush();
                         std::process::exit(1);
                     }

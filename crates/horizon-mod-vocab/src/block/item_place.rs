@@ -442,7 +442,7 @@ pub(crate) fn warn_broken(owner: Option<&'static str>, at: &dyn Debug) {
         .is_none_or(|backend| (backend.diagnostics.first_broken_warning)(owner))
     {
         log::warn!(
-            "Horizon: {owner}'s handler at {at:?} answered more than it was asked; the move it \
+            "FlowMC: {owner}'s handler at {at:?} answered more than it was asked; the move it \
              was part of is undone. A handler moves at most what it is asked."
         );
     }

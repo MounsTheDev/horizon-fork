@@ -117,10 +117,7 @@ impl Config {
             }
         }
         Err(Error::Config(
-            "aucune configuration Supabase : définissez HORIZON_SUPABASE_URL et \
-             HORIZON_SUPABASE_ANON_KEY, ou placez un supabase.toml (url, anon_key) \
-             à côté du jeu."
-                .to_owned(),
+            "Compte en ligne indisponible : configuration absente de ce build.".to_owned(),
         ))
     }
 }

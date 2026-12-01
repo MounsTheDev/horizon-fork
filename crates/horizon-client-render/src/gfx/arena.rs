@@ -245,7 +245,7 @@ impl Arena {
             let buffer = try_create(device, label, bytes, usage | wgpu::BufferUsages::MAP_WRITE)?;
             if !std::mem::replace(&mut self.spilled, true) {
                 log::warn!(
-                    "Horizon: video memory is full; more terrain is kept in system memory \
+                    "FlowMC: video memory is full; more terrain is kept in system memory \
                      (lower the render distance if frames slow down)"
                 );
             }

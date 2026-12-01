@@ -38,7 +38,7 @@ impl Game<'_> {
                 model.skin = Some(sprite);
             }
         }
-        log::info!("Horizon: skin {file} équipé");
+        log::info!("FlowMC: skin {file} équipé");
         Ok(())
     }
 
@@ -150,9 +150,28 @@ impl Game<'_> {
                         return Ok(());
                     }
                     for m in &missing {
-                        log::warn!("Horizon: {}", level_mods::describe(m));
+                        log::warn!("FlowMC: {}", level_mods::describe(m));
                     }
                 }
+            }
+        }
+        // The world's own mod list: what it turns on and what it leaves out, read before its
+        // tables are staged and applied through the same switches the Mods page uses.
+        if create.is_none() {
+            let dir = std::env::current_dir()?.join("saves").join(folder);
+            let choice = horizon_client::world_mods::read(&dir);
+            if !choice.is_empty() {
+                let mut enabled = self.settings.mods.enabled.clone();
+                for id in &choice.on {
+                    enabled.insert(id.clone());
+                }
+                for id in &choice.off {
+                    enabled.remove(id);
+                }
+                self.settings.mods.enabled = enabled;
+                self.settings.mods.disabled = choice.off.clone();
+                self.switch_mods();
+                self.sync_native_switches();
             }
         }
         self.join_world_rest()?;
@@ -161,7 +180,7 @@ impl Game<'_> {
             let world = std::env::current_dir()?.join("saves").join(folder);
             let packs = create.map_or(&[][..], |o| &o.data_packs[..]);
             if let Err(e) = horizon_client::datapack::install(dir, &world, packs) {
-                log::warn!("Horizon: data packs for {folder}: {e}");
+                log::warn!("FlowMC: data packs for {folder}: {e}");
             }
             let _ = std::fs::remove_dir_all(dir);
         }
@@ -172,7 +191,7 @@ impl Game<'_> {
         if let Some(o) = create.filter(|o| o.pack_dir.is_none()) {
             let world = std::env::current_dir()?.join("saves").join(folder);
             if let Err(e) = std::fs::create_dir_all(&world) {
-                log::warn!("Horizon: data packs for {folder}: {}: {e}", world.display());
+                log::warn!("FlowMC: data packs for {folder}: {}: {e}", world.display());
             } else {
                 let disabled: Vec<String> =
                     horizon_client::datapack::feature_packs(&self.vanilla_root())
@@ -183,7 +202,7 @@ impl Game<'_> {
                 let json = serde_json::json!({"enabled": o.data_packs, "disabled": disabled});
                 let file = world.join("datapacks.json");
                 if let Err(e) = std::fs::write(&file, json.to_string()) {
-                    log::warn!("Horizon: data packs for {folder}: {}: {e}", file.display());
+                    log::warn!("FlowMC: data packs for {folder}: {}: {e}", file.display());
                 }
             }
         }
@@ -192,7 +211,7 @@ impl Game<'_> {
             let game_dir = std::env::current_dir()?;
             let world = game_dir.join("saves").join(folder);
             if let Err(e) = horizon_client::datapack::install_new_world_packs(&game_dir, &world) {
-                log::warn!("Horizon: data packs for {folder}: {e}");
+                log::warn!("FlowMC: data packs for {folder}: {e}");
             }
         }
         // IntegratedServer.initServer's line, which other launchers read in `latest.log` to

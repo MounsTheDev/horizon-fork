@@ -125,7 +125,7 @@ impl Xbox {
         let chosen = pads.get(rank).or_else(|| pads.first()).copied();
         let skipped = chosen.is_some_and(|info| !output_supported(transport(info)));
         if skipped && !SKIPPED.swap(true, Ordering::Relaxed) {
-            log::info!("Horizon: a wired Xbox pad has no output on this system");
+            log::info!("FlowMC: a wired Xbox pad has no output on this system");
         }
         #[cfg(windows)]
         {
@@ -156,7 +156,7 @@ impl Xbox {
                     }));
                 }
                 Ok(None) => {}
-                Err(e) => log::debug!("Horizon: Windows.Gaming.Input: {e}"),
+                Err(e) => log::debug!("FlowMC: Windows.Gaming.Input: {e}"),
             }
         }
         if let Some(info) = chosen {
@@ -225,7 +225,7 @@ impl Link {
         let thread = std::thread::Builder::new()
             .name("xbox".into())
             .spawn(move || Writer::new(shown, target).run(rx))
-            .map_err(|e| log::warn!("Horizon: Xbox output: {e}"))
+            .map_err(|e| log::warn!("FlowMC: Xbox output: {e}"))
             .ok();
         Link {
             tx: Some(tx),
@@ -386,7 +386,7 @@ impl Writer {
         let found = match api {
             Ok(api) => Xbox::open(api, self.target),
             Err(e) => {
-                log::warn!("Horizon: Xbox output: {e}");
+                log::warn!("FlowMC: Xbox output: {e}");
                 None
             }
         };
@@ -402,7 +402,7 @@ impl Writer {
             }
             Some(Err(e)) => {
                 // No access (Linux without a udev rule): vibration stays with gilrs.
-                log::info!("Horizon: the Xbox pad can't be opened for output: {e}");
+                log::info!("FlowMC: the Xbox pad can't be opened for output: {e}");
                 self.scans_left = 0;
             }
             None => {}

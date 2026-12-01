@@ -159,7 +159,7 @@ impl Mixer {
         };
         if lost > self.lost {
             if lost == Some(Lost::Stream) {
-                log::warn!("Horizon: the audio stream stopped; opening it again");
+                log::warn!("FlowMC: the audio stream stopped; opening it again");
             }
             self.lost = lost;
         }
@@ -1280,7 +1280,7 @@ fn open_device(
     let short = audio_stream_config(&config, steps);
     if steps > 0 {
         log::info!(
-            "Horizon: audio buffer {:?} (the stream stopped on underruns)",
+            "FlowMC: audio buffer {:?} (the stream stopped on underruns)",
             short.buffer_size
         );
     }
@@ -1288,7 +1288,7 @@ fn open_device(
         Ok(stream) => stream,
         // A device that refuses the short fixed buffer still plays with cpal's default one.
         Err(e) if short != config.config() => {
-            log::info!("Horizon: audio output refused a short buffer ({e}); using the default");
+            log::info!("FlowMC: audio output refused a short buffer ({e}); using the default");
             build(&config.config())?
         }
         Err(e) => return Err(e),
@@ -1318,7 +1318,7 @@ fn try_open_device(
     match open_device(device, mixer) {
         Ok((stream, config)) => {
             log::info!(
-                "Horizon: audio output {name} ({} Hz, {} channels, {})",
+                "FlowMC: audio output {name} ({} Hz, {} channels, {})",
                 config.sample_rate().0,
                 config.channels(),
                 config.sample_format()
@@ -1451,7 +1451,7 @@ fn build_stream<T: cpal::SizedSample + cpal::FromSample<f32>>(
             }
         },
         move |e| {
-            log::warn!("Horizon: audio stream error: {e}");
+            log::warn!("FlowMC: audio stream error: {e}");
             if let Ok(mut m) = on_error.lock() {
                 let gone = matches!(e, cpal::StreamError::DeviceNotAvailable);
                 m.stream_error(gone, std::time::Instant::now());
@@ -1542,7 +1542,7 @@ impl Audio {
         if output && registry.is_empty() {
             // The game then plays nothing on a working output (#1035, #1076).
             log::warn!(
-                "Horizon: no sounds in the active resources; prepare the game again in the \
+                "FlowMC: no sounds in the active resources; prepare the game again in the \
                  launcher (or run horizon-prepare sounds)"
             );
         }
@@ -1558,7 +1558,7 @@ impl Audio {
             Ok(v) => (Some(v), true),
             Err(e) => {
                 if output {
-                    log::warn!("Horizon: no sound: {e}");
+                    log::warn!("FlowMC: no sound: {e}");
                 }
                 (None, false)
             }
@@ -1636,7 +1636,7 @@ impl Audio {
                     match open_device(&device, mixer.clone()) {
                         Ok((stream, config)) => {
                             log::info!(
-                                "Horizon: audio output {name} ({} Hz, {} channels, {})",
+                                "FlowMC: audio output {name} ({} Hz, {} channels, {})",
                                 config.sample_rate().0,
                                 config.channels(),
                                 config.sample_format()
@@ -1645,7 +1645,7 @@ impl Audio {
                         }
                         Err(e) => {
                             log::warn!(
-                                "Horizon: could not open audio device '{target}': {e}; falling back to default"
+                                "FlowMC: could not open audio device '{target}': {e}; falling back to default"
                             );
                         }
                     }
@@ -1821,7 +1821,7 @@ impl Audio {
             Err(_) => return false,
         };
         if lost {
-            log::info!("Horizon: audio device was lost");
+            log::info!("FlowMC: audio device was lost");
             self.device_probe = None;
             self.default_seen = default_output_name();
             self.cards_seen = card_fingerprint();
@@ -1853,7 +1853,7 @@ impl Audio {
             });
         match started {
             Ok(_) => self.device_probe = Some(pending),
-            Err(e) => log::warn!("Horizon: could not look at the audio devices: {e}"),
+            Err(e) => log::warn!("FlowMC: could not look at the audio devices: {e}"),
         }
         false
     }
@@ -1882,13 +1882,13 @@ impl Audio {
         if wanted.is_empty() {
             let changed = default.as_deref().is_some_and(|d| d != current);
             if changed {
-                log::info!("Horizon: system default audio device has changed");
+                log::info!("FlowMC: system default audio device has changed");
             }
             return changed;
         }
         let changed = current != wanted && available;
         if changed {
-            log::info!("Horizon: preferred audio device has become available");
+            log::info!("FlowMC: preferred audio device has become available");
         }
         changed
     }
@@ -1902,17 +1902,17 @@ impl Audio {
         match self.set_device(&device) {
             Ok(()) => {
                 if retrying {
-                    log::info!("Horizon: the audio output is back");
+                    log::info!("FlowMC: the audio output is back");
                 }
                 self.reopen = Reopen::default();
                 true
             }
             Err(e) if self.reopen.failed(retrying) => {
-                log::warn!("Horizon: could not reopen the audio output ({e}); trying again soon");
+                log::warn!("FlowMC: could not reopen the audio output ({e}); trying again soon");
                 false
             }
             Err(e) => {
-                log::warn!("Horizon: could not reopen the audio output ({e}); it stays off");
+                log::warn!("FlowMC: could not reopen the audio output ({e}); it stays off");
                 false
             }
         }

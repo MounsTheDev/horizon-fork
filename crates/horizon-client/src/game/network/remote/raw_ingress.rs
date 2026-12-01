@@ -69,7 +69,7 @@ impl Game<'_> {
                             break;
                         }
                         Next::Lost => {
-                            log::warn!("Horizon: the chunk decoder stopped; a column is missing");
+                            log::warn!("FlowMC: the chunk decoder stopped; a column is missing");
                             continue;
                         }
                     };
@@ -216,7 +216,7 @@ impl Game<'_> {
                     if let Some(r) = self.remote.as_mut() {
                         r.decode_errors += 1;
                         if r.decode_errors <= 20 {
-                            log::warn!("Horizon: skipped undecodable packet {e}");
+                            log::warn!("FlowMC: skipped undecodable packet {e}");
                         }
                     }
                 }
@@ -226,7 +226,7 @@ impl Game<'_> {
                     from_server,
                 } => {
                     self.reset_book_view();
-                    log::info!("Horizon: disconnected: {reason}");
+                    log::info!("FlowMC: disconnected: {reason}");
                     // ClientboundTransferPacket left a target: connect there
                     // instead of showing the disconnect, the stored cookies
                     // carried over (ClientCommonPacketListenerImpl.

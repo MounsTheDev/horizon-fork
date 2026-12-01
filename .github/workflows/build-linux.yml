@@ -1,0 +1,108 @@
+name: build-linux
+
+# Construit le client Linux sur un runner GitHub et rend un .tar.gz prêt à décompresser.
+on:
+  push:
+    branches: [main, 'flowmc/**']
+    paths:
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'packaging/**'
+      - '.github/workflows/build-linux.yml'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Profil cargo (fast = rapide, release = LTO)'
+        type: choice
+        options: [fast, release]
+        default: fast
+
+concurrency:
+  group: build-linux-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      CARGO_TERM_COLOR: always
+      HORIZON_GAME_BUILD_ID: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dépendances système
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev \
+            libx11-xcb-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
+            libfontconfig1-dev libgl1-mesa-dev pkg-config
+
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: flowmc-linux-${{ inputs.profile || 'fast' }}
+
+      - name: Compiler le client
+        run: |
+          profile=${{ inputs.profile || 'fast' }}
+          if [ "$profile" = "release" ]; then
+            cargo build --release --locked -p horizon-game --bin horizon-client
+            bin=target/release
+          else
+            cargo build --profile fast --locked -p horizon-game --bin horizon-client
+            bin=target/fast
+          fi
+          mkdir -p dist/FlowMC-linux-x86_64
+          if [ -x "$bin/horizon-client" ]; then
+            cp "$bin/horizon-client" dist/FlowMC-linux-x86_64/FlowMC
+          else
+            found=$(find target -maxdepth 3 -type f -name horizon-client -perm -u+x | head -1)
+            test -n "$found" || { echo "binaire horizon-client introuvable"; exit 1; }
+            cp "$found" dist/FlowMC-linux-x86_64/FlowMC
+          fi
+          chmod +x dist/FlowMC-linux-x86_64/FlowMC
+          cp -r packaging dist/FlowMC-linux-x86_64/ 2>/dev/null || true
+          tar -C dist -czf dist/FlowMC-linux-x86_64.tar.gz FlowMC-linux-x86_64
+          ls -la dist
+
+      - name: Compiler horizon-prepare
+        run: |
+          profile=${{ inputs.profile || 'fast' }}
+          if [ "$profile" = "release" ]; then
+            cargo build --release --locked -p horizon-prepare
+            cp target/release/horizon-prepare dist/horizon-prepare
+          else
+            cargo build --profile fast --locked -p horizon-prepare
+            cp target/fast/horizon-prepare dist/horizon-prepare
+          fi
+          chmod +x dist/horizon-prepare
+
+      - name: Compiler horizon-ctl
+        run: |
+          profile=${{ inputs.profile || 'fast' }}
+          if [ "$profile" = "release" ]; then
+            cargo build --release --locked -p horizon-client-lib --bin horizon-ctl
+            cp target/release/horizon-ctl dist/horizon-ctl
+          else
+            cargo build --profile fast --locked -p horizon-client-lib --bin horizon-ctl
+            cp target/fast/horizon-ctl dist/horizon-ctl
+          fi
+          chmod +x dist/horizon-ctl
+
+      - name: Publier l'archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: flowmc-linux-${{ inputs.profile || 'fast' }}-${{ github.sha }}
+          path: |
+            dist/FlowMC-linux-x86_64.tar.gz
+            dist/horizon-prepare
+            dist/horizon-ctl

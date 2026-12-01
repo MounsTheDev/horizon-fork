@@ -370,7 +370,7 @@ pub(super) fn prune(cache: &Path) {
     for (_, old) in overlays.into_iter().skip(KEEP) {
         if let Err(e) = remove_unused(&old) {
             log::warn!(
-                "Horizon: couldn't remove the old pack overlay {}: {e}",
+                "FlowMC: couldn't remove the old pack overlay {}: {e}",
                 old.display()
             );
         }

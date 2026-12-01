@@ -238,7 +238,7 @@ impl Title {
 
                 // The footer: the build on the left, the notice on the right.
                 crate::design::divider(batch, atlas, 12.0, h - FOOTER_RULE, w - 24.0);
-                let version = format!("Horizon {} (Rust)", horizon_core::VANILLA_VERSION);
+                let version = format!("FlowMC {} (Rust)", horizon_core::VANILLA_VERSION);
                 batch.text(
                     atlas,
                     &version,
@@ -279,6 +279,10 @@ impl Title {
             Mode::Select { worlds, selected } => {
                 phases(crate::screen_draw::RenderPhase::Background, batch);
                 self.draw_solo_page(atlas, batch, cursor, (w, h), worlds, *selected);
+            }
+            Mode::WorldMods { .. } => {
+                phases(crate::screen_draw::RenderPhase::Background, batch);
+                self.draw_world_mods(atlas, batch, (w, h), cursor);
             }
             Mode::Create {
                 name,
